@@ -192,7 +192,28 @@ body.focus-mode .input-group,body.focus-mode .tabs,body.focus-mode .history-wrap
 .thread .t-preview{width:100%;font-size:.82rem;color:var(--text-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .thread .t-del{padding:5px 6px;font-size:.74rem;font-weight:600;color:var(--error-text)}
 .note{padding:10px 0;border-bottom:1px solid var(--line);font-size:.9rem}
-  </style>
+  /* منطق رنگ: سبز=عمل، اخرایی=خط تب/حذف/خطا، کهربایی=وضعیت گذرا، بقیه خنثی */
+.ink-bar .ink,.seg .ink{background:var(--muted)}
+.nav .on{border-top-color:var(--muted)}
+.nav-pill.active,.days button.on{border-bottom-color:var(--muted)}
+.sheet-seg button.on,.api-chip.on,#providerSeg button.on,#pop.menu .tchip.on{color:var(--text);border-bottom-color:var(--muted)}
+textarea:focus,.modal input:focus,.add input:focus,#pop input:focus,.sheetw input[type=password]:focus,.sheetw input[type=text]:focus{border-bottom-color:var(--text-soft)}
+.icon-btn.active{color:var(--text);background:var(--muted-soft)}
+#viewer button{border-bottom-color:var(--text)}
+.poem-btn,.poem-mini-btn,.say-btn,.photo-btn,.modal-reset,button.primary.terra{color:var(--slate)}
+button.primary.terra{border-bottom-color:var(--slate)}
+.say-btn.playing{border-bottom-color:var(--slate)}
+.result-card h2,.day-top em{color:var(--text-soft)}
+.result-card h3,.result-card strong,.emp button.time{color:var(--text)}
+.chat-tags,.sheet-opt span{color:var(--text-soft)}
+.bot .mail-badge{color:var(--text-soft);border-bottom-color:var(--border)}
+.slot-pill{border-bottom-color:var(--border)}
+.slot-pill.rest{border-bottom-color:transparent}
+.thread .t-date{display:none}
+.clear-btn,.mini-clear,.history-action-btn.danger,.thread .t-del,.note .pill.link,#resetOptsBtn,#clear,.emp button:not(.time),#pop button.del{color:var(--muted)}
+body.parsi-mode #queryInput,body.parsi-mode #queryInput:focus{border-bottom-color:transparent}
+body.parsi-mode .input-group::after{content:"";position:absolute;bottom:-6px;left:50%;width:64px;height:1px;transform:translateX(-50%);background:var(--border)}
+</style>
 </head>
 <body>
   <div class="container">
