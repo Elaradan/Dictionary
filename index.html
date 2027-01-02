@@ -49,24 +49,32 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 .ink-bar.terra .ink{background:var(--muted)}
 .mode-hint{min-height:12px;margin-bottom:6px;font-size:.76rem;color:var(--text-soft)}
 .input-group{position:relative;margin-bottom:12px}
-textarea{width:100%;min-height:100px;padding:12px 14px 56px;background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;font-size:1rem;line-height:1.55;resize:none;outline:none}
-body.parsi-mode #queryInput{min-height:164px;padding-bottom:84px}
+textarea{width:100%;min-height:100px;padding:12px 14px 52px;background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;font-size:1rem;line-height:1.55;resize:none;outline:none}
+body.parsi-mode #queryInput{min-height:136px;padding-bottom:54px}
 textarea::placeholder{color:var(--text-soft);opacity:.85}
 .auto-grow{overflow-y:hidden;max-height:45vh}
 .field-wrap{position:relative;margin-bottom:8px}
 .field-wrap>textarea{margin-bottom:0}
 .mini-clear{position:absolute;top:8px;inset-inline-end:4px;padding:2px 6px;font-size:.72rem;font-weight:600;color:var(--text-soft)}
-.input-actions{position:absolute;bottom:8px;left:4px;right:4px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;pointer-events:none}
+.input-actions{position:absolute;bottom:8px;left:4px;right:4px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:nowrap;pointer-events:none}
 .input-actions>*{pointer-events:auto}
-.clear-btn{padding:6px;color:var(--text-soft);font-size:.8rem;font-weight:600}
+.input-actions-start{display:flex;align-items:center;gap:10px}
+.clear-btn{padding:6px;color:var(--text-soft);font-size:.8rem;font-weight:600;white-space:nowrap}
 .poem-btn{padding:6px 4px;font-size:.78rem;font-weight:700;color:var(--muted);white-space:nowrap}
-.poem-poet{height:28px;max-width:128px;padding:0 6px;background:transparent;border:0;border-bottom:1px solid var(--border);font-size:.75rem;font-weight:600;color:var(--text-soft);outline:none}
-.submit-btn{padding:6px 4px;color:var(--slate);border-bottom:1.5px solid var(--slate);font-size:.84rem;font-weight:800;line-height:1.25;margin-inline-start:auto}
-.history-wrap{display:flex;flex-direction:column;gap:8px;margin:6px 0 12px}
-.history-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.poem-poet{height:30px;width:100%;padding:0 6px;background:transparent;border:0;border-bottom:1px solid var(--border);font-size:.78rem;font-weight:600;color:var(--text-soft);outline:none}
+.ganjoor-wrap{position:relative}
+.ganjoor-toggle{padding:6px 4px;font-size:.8rem;font-weight:700;color:var(--text-soft);white-space:nowrap}
+.ganjoor-toggle.active{color:var(--text);border-bottom:1.5px solid var(--muted)}
+.ganjoor-menu{position:absolute;inset-inline-start:0;top:calc(100% + 6px);z-index:35;min-width:210px;padding:10px;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:14px;display:flex;flex-direction:column;gap:8px}
+.ganjoor-menu button{text-align:start;padding:7px 8px;font-size:.8rem;font-weight:700;border-radius:8px}
+.submit-btn{padding:6px 4px;color:var(--slate);border-bottom:1.5px solid var(--slate);font-size:.84rem;font-weight:800;line-height:1.25;margin-inline-start:auto;white-space:nowrap}
+.history-wrap{display:flex;flex-direction:column;gap:6px;margin:4px 0 12px}
+.history-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px}
+.history-bar{display:flex;align-items:center;gap:12px;flex:none}
 .history-action-btn{padding:4px 2px;font-size:.76rem;font-weight:700;color:var(--slate);white-space:nowrap}
 .history-action-btn.danger{color:var(--muted)}
-.chips{display:flex;flex-wrap:wrap;gap:10px;max-height:76px;overflow-y:auto;scrollbar-width:none;padding-bottom:2px}
+.chips{display:flex;flex-wrap:nowrap;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;flex:1;min-width:0}
+.chips::-webkit-scrollbar{display:none}
 .result{display:flex;flex-direction:column;gap:10px;animation:fadeUp 220ms var(--ease)}
 @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .result-header{display:flex;flex-direction:column;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--border)}
@@ -78,7 +86,7 @@ textarea::placeholder{color:var(--text-soft);opacity:.85}
 .tool-btn.active{color:var(--slate);border-bottom:1.5px solid var(--slate)}
 .more-wrap{position:relative}
 .more-menu{position:absolute;inset-inline-end:0;top:calc(100% + 6px);z-index:30;min-width:170px;padding:6px;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:14px;display:flex;flex-direction:column}
-.more-menu button{text-align:start;padding:9px 12px;font-size:.82rem;font-weight:600}
+.more-menu button,.more-menu a{text-align:start;padding:9px 12px;font-size:.82rem;font-weight:600;text-decoration:none;color:var(--text)}
 .section-nav{position:sticky;top:calc(6px + env(safe-area-inset-top));z-index:20;display:flex;gap:12px;padding:6px 2px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
 .nav-pill{flex:none;padding:4px 2px;border-bottom:1.5px solid transparent;font-size:.76rem;font-weight:600;color:var(--text-soft);white-space:nowrap}
 .section-nav .nav-pill{max-width:150px;overflow:hidden;text-overflow:ellipsis}
@@ -105,13 +113,14 @@ textarea::placeholder{color:var(--text-soft);opacity:.85}
 .say-btn{margin-inline-start:8px;font-size:.7rem;font-weight:700;color:var(--muted);vertical-align:middle}
 .say-btn.playing{border-bottom:1.5px solid var(--muted)}
 .summary .section-nav,.summary section:not([data-summary]),.summary section[data-summary="example"]>ul>li+li{display:none}
-.poem-hit{display:flex;flex-direction:column;gap:6px;padding:12px 0;border-bottom:1px solid var(--line)}
+.poem-hit{display:flex;flex-direction:column;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
 .poem-hit-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700;font-size:.92rem}
 .poem-hit-count{font-size:.75rem;color:var(--slate)}
 .poem-hit-excerpt{font-size:.92rem;color:var(--text-soft);white-space:pre-line}
 .poem-hit-excerpt mark,.poem-full-box mark{background:var(--muted-soft);color:var(--text);font-weight:700}
 .poem-hit-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.poem-mini-btn{padding:4px 0;font-size:.74rem;font-weight:700;color:var(--muted)}
+.poem-hit-actions .more-wrap{margin-inline-start:auto}
+.poem-mini-btn{padding:4px 0;font-size:.76rem;font-weight:700;color:var(--slate)}
 .poem-full-box{margin-top:6px;padding:6px 12px;border-inline-start:2px solid var(--line);white-space:pre-line;font-size:.92rem}
 .poem-full-line.hit-line{background:var(--muted-soft)}
 .loading{display:flex;flex-direction:column;gap:10px;padding:18px 4px}
@@ -181,15 +190,17 @@ body.focus-mode .input-group,body.focus-mode .tabs,body.focus-mode .history-wrap
 .bot .note-text{margin-top:6px;padding-top:6px;border-top:1px solid var(--line);font-size:.86rem;color:var(--text-soft)}
 .bot .tools,.bot .quick-bar{display:flex;gap:14px;margin-top:8px;flex-wrap:wrap}
 .quick-pill{padding:3px 0;font-size:.72rem;font-weight:600;color:var(--text-soft)}
-#threads{display:flex;flex-direction:column;margin-top:12px;border-top:1px solid var(--line)}
-.thread{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line)}
+#threads{display:flex;flex-direction:column;margin-top:14px}
+.thread{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line)}
+.thread:last-child{border-bottom:none}
 .thread .open{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;text-align:start}
 .thread .t-head{display:flex;justify-content:space-between;gap:8px;width:100%}
 .thread .open strong{font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .thread .t-date{flex-shrink:0;font-size:.72rem;font-weight:600;color:var(--muted);direction:ltr}
 .thread .t-preview{width:100%;font-size:.82rem;color:var(--text-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .thread .t-del{padding:5px 6px;font-size:.74rem;font-weight:600;color:var(--error-text)}
-.note{padding:10px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.note{padding:12px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.note:last-child{border-bottom:none}
   /* منطق رنگ: سبز=عمل، اخرایی=خط تب/حذف/خطا، کهربایی=وضعیت گذرا، بقیه خنثی */
 .ink-bar .ink,.seg .ink{background:var(--muted)}
 .nav .on{border-top-color:var(--muted)}
@@ -228,7 +239,7 @@ body.parsi-mode .input-group::after{content:"";position:absolute;bottom:-6px;lef
           <span class="api-dot" id="apiDot"></span>
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"/>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l-.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
           </svg>
         </button>
       </div>
@@ -247,12 +258,19 @@ body.parsi-mode .input-group::after{content:"";position:absolute;bottom:-6px;lef
       <div class="input-group">
         <textarea id="queryInput"></textarea>
         <div class="input-actions">
-          <button class="clear-btn" id="clearBtn" type="button">Effacer</button>
-          <select class="poem-poet" id="poemPoetSelect" aria-label="سراینده گنجور" hidden>
-            <option value="">همه سرایندگان</option>
-          </select>
-          <button class="poem-btn" id="poemSearchBtn" type="button" hidden>جست‌وجوی چکامه</button>
-          <button class="poem-btn" id="randomPoemBtn" type="button" hidden>چکامهٔ گذرا</button>
+          <div class="input-actions-start">
+            <button class="clear-btn" id="clearBtn" type="button">Effacer</button>
+            <div class="ganjoor-wrap" id="ganjoorWrap" hidden>
+              <button class="ganjoor-toggle" id="ganjoorToggleBtn" type="button" aria-expanded="false">گنجور ▾</button>
+              <div class="ganjoor-menu" id="ganjoorMenu" hidden>
+                <select class="poem-poet" id="poemPoetSelect" aria-label="سراینده گنجور">
+                  <option value="">همه سرایندگان</option>
+                </select>
+                <button class="poem-btn" id="poemSearchBtn" type="button">جست‌وجوی چکامه</button>
+                <button class="poem-btn" id="randomPoemBtn" type="button">چکامهٔ گذرا</button>
+              </div>
+            </div>
+          </div>
           <button class="submit-btn" id="submitBtn" type="button">Rechercher</button>
         </div>
       </div>
@@ -266,8 +284,10 @@ body.parsi-mode .input-group::after{content:"";position:absolute;bottom:-6px;lef
       </div>
 
       <div class="history-wrap" id="historyWrap">
-        <div class="history-bar" id="historyBar"></div>
-        <div class="chips" id="history"></div>
+        <div class="history-row">
+          <div class="chips" id="history"></div>
+          <div class="history-bar" id="historyBar"></div>
+        </div>
       </div>
 
       <div class="result" id="result" hidden>
@@ -322,7 +342,7 @@ body.parsi-mode .input-group::after{content:"";position:absolute;bottom:-6px;lef
           <textarea id="replyIn" class="auto-grow" dir="auto" placeholder="Réponse reçue (collez ici)"></textarea>
           <button type="button" class="mini-clear" data-clear-field="replyIn" hidden>Effacer</button>
         </div>
-        <textarea id="writeNext" class="auto-grow" dir="auto" placeholder="چه چیزی را تغییر بدهم؟ یا سؤالت را بپرس"></textarea>
+        <textarea id="writeNext" class="auto-grow" dir="auto" placeholder="Modification souhaitée ou question"></textarea>
         <div class="row"><button type="button" class="pill start opts-btn">Options</button><button type="button" class="pill" data-mic="writeNext" aria-label="Micro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" style="display:block"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button><button type="button" class="pill main" id="writeSend">Envoyer</button></div>
       </div>
       <div id="threads"></div>
@@ -362,7 +382,7 @@ body.parsi-mode .input-group::after{content:"";position:absolute;bottom:-6px;lef
   <div class="modal-backdrop" id="notesModal" hidden>
     <div class="modal">
       <div class="modal-head">
-        <h2>Carnet</h2>
+        <h2 id="notesTitle">Carnet</h2>
         <button type="button" class="pill main" id="reviewBtn">Réviser</button>
       </div>
       <div class="ink-bar terra notes-filter" id="notesFilter">
@@ -371,7 +391,7 @@ body.parsi-mode .input-group::after{content:"";position:absolute;bottom:-6px;lef
         <button type="button" data-nf="talk">گفتگو</button>
       </div>
       <div id="notesBody"></div>
-      <div class="modal-actions"><button type="button" class="primary close">Fermer</button></div>
+      <div class="modal-actions"><button type="button" class="primary close" id="notesCloseBtn">Fermer</button></div>
     </div>
   </div>
 
@@ -815,20 +835,40 @@ Un titre « ### » par mode et un tableau par groupe de deux temps (personnes en
       $('moreBtn').setAttribute('aria-expanded', 'false');
     }
 
+    function closeGanjoorMenu() {
+      $('ganjoorMenu').hidden = true;
+      $('ganjoorToggleBtn').classList.remove('active');
+      $('ganjoorToggleBtn').setAttribute('aria-expanded', 'false');
+    }
+
+    function syncResultActionLabels(isFa) {
+      $('copyBtn').textContent = isFa ? 'کپی' : 'Copier';
+      $('fullBtn').textContent = isFa ? 'تحلیل کامل' : 'Analyse complète';
+      $('notesTitle').textContent = isFa ? 'دفترچه' : 'Carnet';
+      $('reviewBtn').textContent = isFa ? 'مرور' : 'Réviser';
+      $('notesCloseBtn').textContent = isFa ? 'بستن' : 'Fermer';
+      const nf = $('notesFilter').querySelectorAll('button');
+      if (nf.length === 3) {
+        nf[0].textContent = isFa ? 'همه' : 'Tout';
+        nf[1].textContent = isFa ? 'چکامه‌ها' : 'Poèmes';
+        nf[2].textContent = isFa ? 'گفتگو' : 'Discussions';
+      }
+    }
+
     function syncTabView() {
       const bucket = tabBucket(mode);
       const state = tabStates[bucket];
       closeMoreMenu();
+      closeGanjoorMenu();
       $('loadingBox').hidden = true;
       setLoadingText('');
       queryInput.value = state.draft;
       const isFa = bucket === 'fa_syn';
       document.body.classList.toggle('parsi-mode', isFa);
-      $('poemPoetSelect').hidden = !isFa;
-      $('poemSearchBtn').hidden = !isFa;
-      $('randomPoemBtn').hidden = !isFa;
+      $('ganjoorWrap').hidden = !isFa;
       $('clearBtn').textContent = isFa ? 'پاک کردن' : 'Effacer';
-      $('submitBtn').textContent = isFa ? 'جست‌وجوی واژه' : 'Rechercher';
+      $('submitBtn').textContent = isFa ? 'جست‌وجو' : 'Rechercher';
+      syncResultActionLabels(isFa);
       if (isFa) loadPoetsOnce();
       renderHistory();
       updateClearVisibility();
@@ -1071,19 +1111,6 @@ Un titre « ### » par mode et un tableau par groupe de deux temps (personnes en
             actions.appendChild(fullBtn);
           }
 
-          const copyVerseBtn = document.createElement('button');
-          copyVerseBtn.type = 'button';
-          copyVerseBtn.className = 'poem-mini-btn';
-          copyVerseBtn.textContent = 'کپی بیت';
-          copyVerseBtn.addEventListener('click', async () => {
-            const poetName = hit.fullTitle.split('»')[0].trim();
-            const verseText = `${hit.excerpt || hit.fullText || ''}\n— ${poetName}`.trim();
-            try { await navigator.clipboard.writeText(verseText); copyVerseBtn.textContent = 'کپی شد'; }
-            catch { copyVerseBtn.textContent = 'خطا'; }
-            setTimeout(() => { copyVerseBtn.textContent = 'کپی بیت'; }, 1200);
-          });
-          actions.appendChild(copyVerseBtn);
-
           const explainBtn = document.createElement('button');
           explainBtn.type = 'button';
           explainBtn.className = 'poem-mini-btn';
@@ -1097,24 +1124,58 @@ Un titre « ### » par mode et un tableau par groupe de deux temps (personnes en
           });
           actions.appendChild(explainBtn);
 
+          const hitMoreWrap = document.createElement('div');
+          hitMoreWrap.className = 'more-wrap';
+          const hitMoreBtn = document.createElement('button');
+          hitMoreBtn.type = 'button';
+          hitMoreBtn.className = 'tool-btn';
+          hitMoreBtn.textContent = '•••';
+          hitMoreBtn.setAttribute('aria-expanded', 'false');
+          const hitMoreMenu = document.createElement('div');
+          hitMoreMenu.className = 'more-menu';
+          hitMoreMenu.hidden = true;
+
+          hitMoreBtn.addEventListener('click', e => {
+            e.stopPropagation();
+            const open = hitMoreMenu.hidden;
+            document.querySelectorAll('.poem-hit .more-menu').forEach(m => { m.hidden = true; });
+            hitMoreMenu.hidden = !open;
+            hitMoreBtn.setAttribute('aria-expanded', String(open));
+          });
+
+          const copyVerseBtn = document.createElement('button');
+          copyVerseBtn.type = 'button';
+          copyVerseBtn.textContent = 'کپی بیت';
+          copyVerseBtn.addEventListener('click', async () => {
+            const poetName = hit.fullTitle.split('»')[0].trim();
+            const verseText = `${hit.excerpt || hit.fullText || ''}\n— ${poetName}`.trim();
+            try { await navigator.clipboard.writeText(verseText); copyVerseBtn.textContent = 'کپی شد'; }
+            catch { copyVerseBtn.textContent = 'خطا'; }
+            setTimeout(() => { copyVerseBtn.textContent = 'کپی بیت'; hitMoreMenu.hidden = true; }, 900);
+          });
+          hitMoreMenu.appendChild(copyVerseBtn);
+
           const saveBtn = document.createElement('button');
           saveBtn.type = 'button';
-          saveBtn.className = 'poem-mini-btn';
           saveBtn.textContent = 'ثبت چکامه';
           saveBtn.addEventListener('click', () => {
             savePoemNote(hit);
             saveBtn.textContent = 'ثبت شد';
+            setTimeout(() => { hitMoreMenu.hidden = true; }, 700);
           });
-          actions.appendChild(saveBtn);
+          hitMoreMenu.appendChild(saveBtn);
 
           if (hit.url) {
             const link = document.createElement('a');
             link.href = hit.url;
             link.target = '_blank';
             link.rel = 'noopener noreferrer';
-            link.textContent = 'گنجور';
-            actions.appendChild(link);
+            link.textContent = 'دیدن در گنجور';
+            hitMoreMenu.appendChild(link);
           }
+
+          hitMoreWrap.append(hitMoreBtn, hitMoreMenu);
+          actions.appendChild(hitMoreWrap);
 
           item.append(actions, box);
           section.appendChild(item);
@@ -1385,6 +1446,7 @@ Un titre « ### » par mode et un tableau par groupe de deux temps (personnes en
 
     async function loadRandomPoem() {
       if ($('randomPoemBtn').disabled) return;
+      closeGanjoorMenu();
       stopSpeech();
       closeMoreMenu();
       $('errorBox').hidden = true;
@@ -1412,6 +1474,7 @@ Un titre « ### » par mode et un tableau par groupe de deux temps (personnes en
     async function searchPoems() {
       const query = queryInput.value.trim();
       if (!query || $('poemSearchBtn').disabled) return;
+      closeGanjoorMenu();
       stopSpeech();
       closeMoreMenu();
       $('errorBox').hidden = true;
@@ -1447,6 +1510,7 @@ Un titre « ### » par mode et un tableau par groupe de deux temps (personnes en
         return;
       }
 
+      closeGanjoorMenu();
       stopSpeech();
       tabStates[bucket].draft = query;
       closeMoreMenu();
@@ -1514,6 +1578,13 @@ Un titre « ### » par mode et un tableau par groupe de deux temps (personnes en
     $('submitBtn').addEventListener('click', search);
     $('poemSearchBtn').addEventListener('click', searchPoems);
     $('randomPoemBtn').addEventListener('click', loadRandomPoem);
+    $('ganjoorToggleBtn').addEventListener('click', e => {
+      e.stopPropagation();
+      const open = $('ganjoorMenu').hidden;
+      $('ganjoorMenu').hidden = !open;
+      $('ganjoorToggleBtn').classList.toggle('active', open);
+      $('ganjoorToggleBtn').setAttribute('aria-expanded', String(open));
+    });
     $('clearBtn').addEventListener('click', () => {
       stopSpeech();
       const bucket = tabBucket(mode);
@@ -1521,6 +1592,7 @@ Un titre « ### » par mode et un tableau par groupe de deux temps (personnes en
       queryInput.value = '';
       updateClearVisibility();
       closeMoreMenu();
+      closeGanjoorMenu();
       $('errorBox').hidden = true;
       $('loadingBox').hidden = true;
       setLoadingText('');
@@ -1543,12 +1615,17 @@ Un titre « ### » par mode et un tableau par groupe de deux temps (personnes en
       $('moreBtn').setAttribute('aria-expanded', String(open));
     });
     document.addEventListener('click', e => {
-      if (!e.target.closest('.more-wrap')) closeMoreMenu();
+      if (!e.target.closest('.more-wrap')) {
+        closeMoreMenu();
+        document.querySelectorAll('.poem-hit .more-menu').forEach(m => { m.hidden = true; });
+      }
+      if (!e.target.closest('#ganjoorWrap')) closeGanjoorMenu();
     });
 
     $('speakBtn').addEventListener('click', () => speak(lastQuery, 'main'));
     $('summaryBtn').addEventListener('click', () => setSummary(!result.classList.contains('summary')));
     $('copyBtn').addEventListener('click', async () => {
+      const isFa = isFaTab(mode);
       let text = lastOutput;
       if (result.classList.contains('summary')) {
         const copy = [...resultCard.querySelectorAll('section[data-summary]')].map(section => {
@@ -1564,11 +1641,11 @@ Un titre « ### » par mode et un tableau par groupe de deux temps (personnes en
       }
       try {
         await navigator.clipboard.writeText(text);
-        $('copyBtn').textContent = 'Copié';
+        $('copyBtn').textContent = isFa ? 'کپی شد' : 'Copié';
       } catch {
-        $('copyBtn').textContent = 'Erreur';
+        $('copyBtn').textContent = isFa ? 'خطا' : 'Erreur';
       }
-      setTimeout(() => { $('copyBtn').textContent = 'Copier'; closeMoreMenu(); }, 1100);
+      setTimeout(() => { $('copyBtn').textContent = isFa ? 'کپی' : 'Copier'; closeMoreMenu(); }, 1100);
     });
 
     $('providerSeg').addEventListener('click', e => {
@@ -1821,7 +1898,7 @@ Puis ajoute la section « ## Corrections », uniquement sur son dernier message 
 
         const titleEl = document.createElement('strong');
         titleEl.dir = 'auto';
-        titleEl.textContent = shortPreview(t.name, 4) || 'گفتگو';
+        titleEl.textContent = shortPreview(t.name, 4) || 'Conversation';
 
         const dateEl = document.createElement('span');
         dateEl.className = 't-date';
@@ -1927,7 +2004,7 @@ Puis ajoute la section « ## Corrections », uniquement sur son dernier message 
       writeMode = next;
       document.querySelectorAll('#writeSeg button').forEach(b => b.classList.toggle('on', b.dataset.w === next));
       $('received').parentElement.hidden = next === 'fix';
-      $('intent').placeholder = next === 'fix' ? 'Collez votre texte à corriger' : 'چه می‌خواهی بگویی؟';
+      $('intent').placeholder = next === 'fix' ? 'Collez votre texte à corriger' : 'Que voulez-vous dire ?';
       $('writeGo').textContent = next === 'fix' ? 'Corriger' : 'Rédiger';
       resetWrite(isInit);
       if (isInit) loadWriteDraft();
@@ -1972,13 +2049,8 @@ Puis ajoute la section « ## Corrections », uniquement sur son dernier message 
     };
 
     function updateOptsLabel() {
-      const active = [];
-      if ($('lang').value) active.push($('lang').value === 'anglais' ? 'EN' : 'FR');
-      if ($('format').value === 'email') active.push('Email');
-      if (zaraOn) active.push('Zara');
-      const count = OPTS.filter(id => $(id).value).length + (zaraOn ? 1 : 0);
       document.querySelectorAll('.opts-btn').forEach(b => {
-        b.textContent = active.length ? `Options · ${active.join(' · ')}` : (count ? `Options (${count})` : 'Options');
+        b.textContent = 'Options';
       });
     }
 
@@ -2072,6 +2144,10 @@ Puis ajoute la section « ## Corrections », uniquement sur son dernier message 
         updateOptsLabel();
         return;
       }
+      if (!$('ganjoorMenu').hidden) {
+        closeGanjoorMenu();
+        return;
+      }
       if (!$('moreMenu').hidden) {
         closeMoreMenu();
         return;
@@ -2091,6 +2167,8 @@ Puis ajoute la section « ## Corrections », uniquement sur son dernier message 
     }
 
     function renderNotes() {
+      const isFa = isFaTab(mode) && !$('view-dict').hidden;
+      syncResultActionLabels(isFa);
       const allNotes = loadNotes();
       const notes = notesFilter === 'all'
         ? allNotes
@@ -2104,11 +2182,11 @@ Puis ajoute la section « ## Corrections », uniquement sur son dernier message 
         content.innerHTML = html;
         content.querySelectorAll('a').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; });
         item.appendChild(content);
-        tool(item, 'پاک کردن', () => { storeNotes(loadNotes().filter(n => n.id !== note.id)); renderNotes(); });
+        tool(item, isFa ? 'پاک کردن' : 'Supprimer', () => { storeNotes(loadNotes().filter(n => n.id !== note.id)); renderNotes(); });
         item.lastChild.classList.add('link');
         return item;
       }));
-      if (!notes.length) $('notesBody').textContent = 'در این بخش یادداشتی نیست.';
+      if (!notes.length) $('notesBody').textContent = isFa ? 'در این بخش یادداشتی نیست.' : 'Aucune note dans cette section.';
       if (notesFilter === 'all') renderWords();
     }
     $('notesFilter').addEventListener('click', e => {
@@ -2263,12 +2341,13 @@ Puis ajoute la section « ## Corrections », uniquement sur son dernier message 
     $('nextBtn').onclick = () => { if (deck.length) card = (card + 1) % deck.length; showCard(); };
 
     function renderWords() {
+      const isFa = isFaTab(mode) && !$('view-dict').hidden;
       read('atelier_words').forEach(w => {
         const item = document.createElement('div');
         item.className = 'note';
         item.dir = 'auto';
         item.textContent = w.q + ' ';
-        tool(item, 'پاک کردن', () => { write('atelier_words', read('atelier_words').filter(x => x.id !== w.id)); renderNotes(); });
+        tool(item, isFa ? 'پاک کردن' : 'Supprimer', () => { write('atelier_words', read('atelier_words').filter(x => x.id !== w.id)); renderNotes(); });
         item.lastChild.classList.add('link');
         $('notesBody').prepend(item);
       });
@@ -2439,6 +2518,7 @@ Puis ajoute la section « ## Corrections », uniquement sur son dernier message 
       stopSpeech();
       setFocusMode(false);
       closeMoreMenu();
+      closeGanjoorMenu();
       document.querySelectorAll('#nav button').forEach(x => x.classList.toggle('on', x === b));
       ['dict', 'write', 'talk'].forEach(v => $('view-' + v).hidden = v !== b.dataset.view);
       $('errorBox').hidden = true;
