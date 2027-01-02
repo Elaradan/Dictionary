@@ -149,6 +149,7 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       font-size: 1rem;
+      line-height: 1.55;
       resize: none;
       outline: none;
       transition: background-color 180ms var(--ease), border-color 180ms var(--ease);
@@ -159,6 +160,30 @@
     }
     textarea:focus { background: var(--surface-elevated); border-color: var(--text); }
     textarea::placeholder { color: var(--text-soft); opacity: 0.85; }
+
+    .auto-grow {
+      overflow-y: hidden;
+      max-height: 45vh;
+    }
+    .intent-wrap {
+      position: relative;
+      margin-bottom: 8px;
+    }
+    .intent-wrap > textarea {
+      margin-bottom: 0;
+      padding-bottom: 28px;
+    }
+    .char-counter {
+      position: absolute;
+      bottom: 8px;
+      inset-inline-end: 12px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      opacity: 0.7;
+      pointer-events: none;
+      direction: ltr;
+    }
 
     .input-actions { position: absolute; bottom: 14px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
     .clear-btn { padding: 4px 8px; background: none; border: none; color: var(--text-soft); font-size: 0.8rem; font-weight: 500; }
@@ -706,7 +731,7 @@
     .nav button, .seg button { padding: 10px; background: none; border: none; border-radius: 12px; font-weight: 600; font-size: 0.84rem; color: var(--text-soft); }
     .nav .on, .seg .on { background: var(--bg); color: var(--text); box-shadow: 0 2px 8px var(--shadow); }
     .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-bottom: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 15px; }
-    .view textarea { min-height: 70px; padding: 12px 14px; margin-bottom: 8px; font-size: 0.98rem; }
+    .view textarea { min-height: 70px; padding: 12px 15px; margin-bottom: 8px; font-size: 0.98rem; border-radius: 16px; }
 
     .row {
       display: flex;
@@ -897,7 +922,8 @@
       border-color: var(--error-border);
     }
 
-    #writeForm > textarea, #writeMore > textarea { border-color: transparent; }
+    #writeForm textarea, #writeMore textarea { border: 1px solid var(--border); }
+    #writeForm textarea:focus, #writeMore textarea:focus { border-color: var(--text); }
     .note { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
   </style>
 </head>
@@ -916,7 +942,7 @@
           <span class="api-dot" id="apiDot"></span>
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"/>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l-.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
           </svg>
         </button>
       </div>
@@ -990,8 +1016,11 @@
       </div>
       <div id="writeForm">
         <textarea id="person" dir="auto" rows="1" placeholder="Nom de la personne (facultatif)" style="min-height:0"></textarea>
-        <textarea id="received" dir="auto" placeholder="Message reçu (facultatif)"></textarea>
-        <textarea id="intent" dir="auto"></textarea>
+        <textarea id="received" class="auto-grow" dir="auto" placeholder="Message reçu (facultatif)"></textarea>
+        <div class="intent-wrap">
+          <textarea id="intent" class="auto-grow" dir="auto"></textarea>
+          <span class="char-counter" id="intentCounter">0 mots · 0</span>
+        </div>
         <div class="row"><button type="button" class="pill start opts-btn">Options</button><button type="button" class="pill" data-mic="intent" aria-label="Micro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" style="display:block"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button><button type="button" class="pill main" id="writeGo">Rédiger</button></div>
       </div>
       <div id="writeMore" hidden>
@@ -1003,8 +1032,8 @@
           <button type="button" class="pill" id="writeNew">Retour</button>
         </div>
         <div class="chat" id="writeChat"></div>
-        <textarea id="replyIn" dir="auto" placeholder="Réponse reçue (collez ici)"></textarea>
-        <textarea id="writeNext" dir="auto" placeholder="چه چیزی را تغییر بدهم؟ یا سؤالت را بپرس"></textarea>
+        <textarea id="replyIn" class="auto-grow" dir="auto" placeholder="Réponse reçue (collez ici)"></textarea>
+        <textarea id="writeNext" class="auto-grow" dir="auto" placeholder="چه چیزی را تغییر بدهم؟ یا سؤالت را بپرس"></textarea>
         <div class="row"><button type="button" class="pill start opts-btn">Options</button><button type="button" class="pill" data-mic="writeNext" aria-label="Micro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" style="display:block"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button><button type="button" class="pill main" id="writeSend">Envoyer</button></div>
       </div>
       <div id="threads"></div>
@@ -1012,7 +1041,7 @@
 
     <div class="view" id="view-talk" hidden>
       <div class="chat" id="talkChat"></div>
-      <textarea id="talkInput" placeholder="Écrivez en français ou touchez Parler"></textarea>
+      <textarea id="talkInput" class="auto-grow" placeholder="Écrivez en français ou touchez Parler"></textarea>
       <div class="row"><button type="button" class="pill start" id="notesBtn">Carnet</button><button type="button" class="pill" id="talkNew">Nouveau</button><button type="button" class="pill" data-mic="talkInput" aria-label="Micro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" style="display:block"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button><button type="button" class="pill main" id="talkSend">Envoyer</button></div>
     </div>
   </div>
@@ -1216,6 +1245,78 @@ Sections (analyse approfondie d'un mot ou d'un verbe)
     const queryInput = $('queryInput');
     const result = $('result');
     const resultCard = $('resultCard');
+
+    const AUTO_GROW_IDS = ['received', 'intent', 'replyIn', 'writeNext', 'talkInput'];
+    const DRAFT_KEY = 'atelier_write_draft';
+
+    function autoGrow(el) {
+      if (!el) return;
+      el.style.height = 'auto';
+      const maxPx = Math.round(window.innerHeight * 0.45);
+      const next = Math.min(el.scrollHeight, maxPx);
+      el.style.height = next + 'px';
+      el.style.overflowY = el.scrollHeight > maxPx ? 'auto' : 'hidden';
+    }
+
+    function resetAutoGrow(el) {
+      if (!el) return;
+      el.style.height = '';
+      el.style.overflowY = 'hidden';
+    }
+
+    function updateIntentCounter() {
+      const val = $('intent').value.trim();
+      const words = val ? val.split(/\s+/).length : 0;
+      const chars = $('intent').value.length;
+      $('intentCounter').textContent = `${words} mots · ${chars}`;
+    }
+
+    function saveWriteDraft() {
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify({
+          person: $('person').value,
+          received: $('received').value,
+          intent: $('intent').value
+        }));
+      } catch {}
+    }
+
+    function loadWriteDraft() {
+      try {
+        const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}');
+        if (d.person) $('person').value = d.person;
+        if (d.received) { $('received').value = d.received; autoGrow($('received')); }
+        if (d.intent) { $('intent').value = d.intent; autoGrow($('intent')); }
+        updateIntentCounter();
+      } catch {}
+    }
+
+    function clearWriteDraft() {
+      try { localStorage.removeItem(DRAFT_KEY); } catch {}
+    }
+
+    function stripColons(text) {
+      if (!text) return '';
+      return String(text)
+        .replace(/\s*[:：]+\s*/g, ', ')
+        .replace(/,\s*,+/g, ',')
+        .replace(/([.!?])\s*,/g, '$1')
+        .replace(/\n,\s*/g, '\n')
+        .replace(/,\s*$/gm, '')
+        .replace(/^\s*,\s*/gm, '')
+        .trim();
+    }
+
+    AUTO_GROW_IDS.forEach(id => {
+      const el = $(id);
+      if (!el) return;
+      el.addEventListener('input', () => {
+        autoGrow(el);
+        if (id === 'intent') updateIntentCounter();
+        if (id === 'received' || id === 'intent') saveWriteDraft();
+      });
+    });
+    $('person').addEventListener('input', saveWriteDraft);
 
     let mode = 'fr';
     const tabStates = {
@@ -2202,7 +2303,8 @@ Rules
 - Language: the chosen one; otherwise that of the received message; otherwise French.
 - Format: if "email", write as an email and fill "subject". If "message", write as a chat/SMS without subject.
 - tu/vous: the chosen one; otherwise follow the received message; with no message use "vous" unless the note shows the person is a friend.
-- Match the conventions of the format. Natural paragraphs, no bullet points unless the input has them.
+- Match the conventions of the format. Natural, very human paragraphs, no bullet points unless the input has them.
+- STRICT: Never use colons (":" or "：") anywhere in the generated "subject" or "message", as they sound robotic and AI-generated. Rephrase naturally using commas, periods, or smooth sentence transitions instead.
 - Never invent facts, dates, names or reasons. If something essential is missing, put a placeholder in [brackets].
 - Mode "fix": correct and polish his own text, keeping its meaning and structure, and briefly list the mistakes in Persian in "note".
 - Follow-up turns are about the latest version. A change request: return the full new version. A question: answer briefly in Persian in "note" and leave "message" empty.
@@ -2211,7 +2313,7 @@ Return only JSON: {"subject": "", "message": "", "note": ""}. "subject" is only 
 
     const ZARA_SYSTEM = `
 
-Contexte : messages de travail à des collègues de la réserve d'un magasin ZARA. Style direct, concis, prêt à envoyer. Utilise ce lexique pour comprendre et employer le terme exact, sans l'expliquer ni l'ajouter inutilement.
+Contexte : messages de travail à des collègues de la réserve d'un magasin ZARA. Style direct, concis, très humain et prêt à envoyer. N'utilise jamais de deux-points (:) dans le message généré. Utilise ce lexique pour comprendre et employer le terme exact, sans l'expliquer ni l'ajouter inutilement.
 - Zones : réserve plié (vêtements pliés) ; réserve suspendu (sur cintres) ; surface / rayon (vente) ; SINT (préparation et emballage des commandes en ligne).
 - Matériel : tours (rangements fixes du plié) ; positions (casiers numérotés des tours) ; tours mobiles / skates (structures à roues) ; portants (portants roulants pour le suspendu).
 - Camion / réception : rangement de la livraison.
@@ -2292,7 +2394,10 @@ Puis ajoute la section « ## Corrections », uniquement sur son dernier message 
     }
 
     function showWrite(output) {
-      const { subject, message, note } = JSON.parse(output);
+      const parsed = JSON.parse(output);
+      const subject = stripColons(parsed.subject || '');
+      const message = stripColons(parsed.message || '');
+      const note = parsed.note || '';
       const card = bubble('writeChat', 'bot', '');
       if (subject) {
         const badge = document.createElement('div');
@@ -2419,6 +2524,8 @@ Puis ajoute la section « ## Corrections », uniquement sur son dernier message 
         showWrite(t.history[i * 2 + 1].parts[0].text);
       });
       $('replyIn').value = $('writeNext').value = '';
+      resetAutoGrow($('replyIn'));
+      resetAutoGrow($('writeNext'));
       showChat(true);
     }
 
@@ -2440,26 +2547,32 @@ Puis ajoute la section « ## Corrections », uniquement sur son dernier message 
       return ok;
     }
 
-    function resetWrite() {
+    function resetWrite(keepDraft = false) {
       if (busy()) return;
       thread = null;
       zaraOn = false;
       setOpts();
       renderThreadTags([], false);
       $('writeChat').replaceChildren();
-      ['person', 'received', 'intent', 'replyIn', 'writeNext'].forEach(id => $(id).value = '');
+      ['person', 'received', 'intent', 'replyIn', 'writeNext'].forEach(id => {
+        $(id).value = '';
+        resetAutoGrow($(id));
+      });
+      updateIntentCounter();
+      if (!keepDraft) clearWriteDraft();
       showChat(false);
       renderThreads();
     }
 
-    function setWriteMode(next) {
+    function setWriteMode(next, isInit = false) {
       if (busy()) return;
       writeMode = next;
       document.querySelectorAll('#writeSeg button').forEach(b => b.classList.toggle('on', b.dataset.w === next));
       $('received').hidden = next === 'fix';
       $('intent').placeholder = next === 'fix' ? 'Collez votre texte à corriger' : 'چه می‌خواهی بگویی؟';
       $('writeGo').textContent = next === 'fix' ? 'Corriger' : 'Rédiger';
-      resetWrite();
+      resetWrite(isInit);
+      if (isInit) loadWriteDraft();
     }
 
     $('writeSeg').onclick = e => { const b = e.target.closest('button'); if (b) setWriteMode(b.dataset.w); };
@@ -2469,16 +2582,26 @@ Puis ajoute la section « ## Corrections », uniquement sur son dernier message 
       const received = writeMode === 'draft' && $('received').value.trim() || 'none';
       detectZara([$('person').value, received, intent].join(' '));
       const text = `Mode: ${writeMode}\nTone: ${$('tone').value || 'auto'}\nLength: ${$('length').value || 'auto'}\nAddress: ${$('address').value || 'auto'}\nLanguage: ${$('lang').value || 'auto'}\nFormat: ${$('format').value || 'auto'}\nReceived message: ${received}\n${writeMode === 'fix' ? 'His text' : 'Note'}: ${intent}`;
-      if (await sendWrite(text, intent, $('writeGo'))) showChat(true);
+      if (await sendWrite(text, intent, $('writeGo'))) {
+        clearWriteDraft();
+        resetAutoGrow($('received'));
+        resetAutoGrow($('intent'));
+        updateIntentCounter();
+        showChat(true);
+      }
     };
     $('writeSend').onclick = async () => {
       const reply = $('replyIn').value.trim(), note = $('writeNext').value.trim();
       if (!reply && !note) return;
       detectZara(reply + ' ' + note);
       const text = reply ? `The other person replied: ${reply}\nWrite my next message. My note: ${note || 'none'}` : note;
-      if (await sendWrite(text + `\n(Options: ${OPTS.map(id => id + '=' + ($(id).value || 'auto')).join(', ')})`, [reply && '↩ ' + reply, note].filter(Boolean).join('\n'), $('writeSend'))) $('replyIn').value = $('writeNext').value = '';
+      if (await sendWrite(text + `\n(Options: ${OPTS.map(id => id + '=' + ($(id).value || 'auto')).join(', ')})`, [reply && '↩ ' + reply, note].filter(Boolean).join('\n'), $('writeSend'))) {
+        $('replyIn').value = $('writeNext').value = '';
+        resetAutoGrow($('replyIn'));
+        resetAutoGrow($('writeNext'));
+      }
     };
-    $('writeNew').onclick = resetWrite;
+    $('writeNew').onclick = () => resetWrite(false);
 
     const OPTS = ['tone', 'length', 'address', 'lang', 'format'];
     const OPT_ITEMS = {
@@ -2814,11 +2937,18 @@ Puis ajoute la section « ## Corrections », uniquement sur son dernier message 
       const tagged = voiceUsed ? '[vocal] ' + text : text;
       if (await converse(talkHistory, 'talkChat', TALK_SYSTEM, tagged, text, {}, showTalk, $('talkSend'))) {
         $('talkInput').value = '';
+        resetAutoGrow($('talkInput'));
         voiceUsed = false;
       }
     }
     $('talkSend').onclick = sendTalk;
-    $('talkNew').onclick = () => { talkHistory.length = 0; $('talkChat').replaceChildren(); $('talkInput').value = ''; voiceUsed = false; };
+    $('talkNew').onclick = () => {
+      talkHistory.length = 0;
+      $('talkChat').replaceChildren();
+      $('talkInput').value = '';
+      resetAutoGrow($('talkInput'));
+      voiceUsed = false;
+    };
 
     async function toWavBlob(blob) {
       const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -2921,6 +3051,8 @@ Puis ajoute la section « ## Corrections », uniquement sur son dernier message 
             else await transcribe(getProvider());
             const field = $(target);
             field.value = (field.value + ' ' + text).trim();
+            autoGrow(field);
+            if (target === 'intent') { updateIntentCounter(); saveWriteDraft(); }
             if (target === 'talkInput') { voiceUsed = true; sendTalk(); }
           } catch (error) {
             showError(error.message);
@@ -2952,7 +3084,7 @@ Puis ajoute la section « ## Corrections », uniquement sur son dernier message 
       $('errorBox').hidden = true;
       window.scrollTo(0, 0);
     };
-    setWriteMode('draft');
+    setWriteMode('draft', true);
 
     updateApiDot();
     updateClearVisibility();
