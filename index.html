@@ -1,2769 +1,612 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Atelier</title>
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="apple-mobile-web-app-title" content="Atelier">
-
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#D5CFC4" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1A1A1A" media="(prefers-color-scheme: dark)">
-
-/* ... existing CSS tokens and layout rules ... */
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Atelier">
+<meta name="color-scheme" content="light dark">
+<title>Atelier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#D5CFC4;
+  --surface:#C8C1B4;
+  --surface-elevated:#E0DBD1;
+  --text:#1A1A1A;
+  --text-soft:#4B4741;
+  --border:rgba(26,26,26,.15);
+  --line:rgba(26,26,26,.09);
+  --slate:#45694B;
+  --muted:#A45E2D;
+  --amber:#B68442;
+  --muted-soft:rgba(69,105,75,.14);
+  --terra-soft:rgba(164,94,45,.12);
+  --shadow:rgba(26,26,26,.07);
+  --backdrop:rgba(26,26,26,.46);
+  --glass:rgba(213,207,196,.92);
+  --err:#6E381A;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#1A1A1A;
+    --surface:#242424;
+    --surface-elevated:#2C2C2C;
+    --text:#D5CFC4;
+    --text-soft:#A8A297;
+    --border:rgba(213,207,196,.13);
+    --line:rgba(213,207,196,.07);
+    --slate:#6E9674;
+    --muted:#C87D4B;
+    --amber:#D4A15A;
+    --muted-soft:rgba(110,150,116,.18);
+    --terra-soft:rgba(200,125,75,.16);
+    --shadow:rgba(0,0,0,.42);
+    --backdrop:rgba(0,0,0,.7);
+    --glass:rgba(26,26,26,.92);
+    --err:#E9B996;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{
+  font:15px/1.62 'Inter','Vazirmatn',-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  max-width:700px;
+  margin:auto;
+  padding:env(safe-area-inset-top) 0 calc(84px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing:antialiased;
+}
+button,input,textarea,select{font-family:inherit;color:inherit}
+button{
+  background:none;border:0;border-radius:8px;padding:8px 10px;
+  font-size:14px;font-weight:600;cursor:pointer;
+  transition:transform 160ms var(--ease),color 180ms var(--ease),background-color 180ms var(--ease),opacity 180ms var(--ease);
+}
+button:hover:not(:disabled){color:var(--slate)}
 button:focus-visible{outline:1.5px solid var(--amber);outline-offset:2px}
-.seg .ink{
-  background:var(--muted);
-}
-.fa-mode #queryInput,
-#queryInput.fa-clean{
+button:active:not(:disabled){transform:scale(.97)}
+button:disabled{opacity:.45;cursor:default}
+
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px 12px;border-bottom:1px solid var(--line)}
+h1{font-size:1.24rem;font-weight:800;letter-spacing:-.045em}
+.head-r{display:flex;align-items:center;gap:8px}
+.icon-btn{position:relative;display:grid;place-items:center;width:36px;height:36px;padding:0;border-radius:10px;color:var(--text)}
+.icon-btn:hover{background:var(--muted-soft)}
+.api-dot{position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--text-soft);opacity:.45}
+.api-dot.ready{background:var(--slate);opacity:1}
+
+.pad{padding:0 20px}
+.seg{
+  position:relative;display:flex;gap:18px;padding:0;margin:12px 0;
   border-bottom:1px solid var(--line);
-  box-shadow:none;
 }
-.fa-mode #queryInput:focus,
-#queryInput.fa-clean:focus{
-  border-bottom-color:var(--border);
-  outline:none;
-}
-.btn-search,
-.btn-ganjoor,
-.btn-primary-action,
-.api-dot.ready{
-  background:var(--slate);
-  color:var(--bg);
-}
-.btn-delete,
-.btn-clear,
-.err-accent{
-  color:var(--muted);
-  border-color:var(--muted);
-}
-.rec-dot,
-.loading-hint{
-  color:var(--amber);
+.seg button{position:relative;background:none;border:0;color:var(--text-soft);border-radius:0;padding:10px 2px;font-weight:700;font-size:.9rem}
+.seg button.on{color:var(--text)}
+.seg .ink{
+  position:absolute;bottom:-1px;left:0;height:2px;width:0;
+  background:var(--muted);transform:translateX(0);
+  transition:transform 260ms var(--ease),width 260ms var(--ease);
+  pointer-events:none;
 }
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #1A1A1A;
-        --surface: #242424;
-        --surface-hover: #303030;
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.search-field{position:relative;flex:1;min-width:190px;display:flex;align-items:center}
+.search-field input,.field-line{
+  width:100%;background:transparent;border:0;border-bottom:1px solid var(--border);
+  border-radius:0;padding:10px 4px;font-size:15px;outline:none;
+  transition:border-color 180ms var(--ease);
+}
+.search-field input:focus,.field-line:focus{border-bottom-color:var(--border)}
+.search-field input:focus-visible,.field-line:focus-visible{border-bottom-color:var(--amber)}
+.search-field.fa-mode input:focus,.search-field.fa-mode input:focus-visible{border-bottom-color:var(--border)}
+
+.btn-action{
+  background:none;color:var(--slate);border:0;border-bottom:1.5px solid var(--slate);
+  border-radius:0;padding:8px 12px;font-weight:700;font-size:.88rem;
+}
+.btn-action:hover:not(:disabled){background:var(--muted-soft);color:var(--slate)}
+.btn-danger{
+  background:none;color:var(--muted);border:0;border-bottom:1px solid var(--muted);
+  border-radius:0;padding:7px 10px;font-weight:700;font-size:.84rem;
+}
+.btn-danger:hover:not(:disabled){background:var(--terra-soft);color:var(--muted)}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{padding:5px 10px;border-radius:999px;border:1px solid var(--border);font-size:.8rem;color:var(--text-soft)}
+.chip.on{border-color:var(--slate);color:var(--slate);background:var(--muted-soft)}
+
+.card{margin:12px 0;padding:14px 0;border-top:1px solid var(--line)}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.card-title{font-weight:800;font-size:.98rem}
+.meta{font-size:.8rem;color:var(--text-soft)}
+.status{font-size:.84rem;color:var(--amber);min-height:20px;margin:8px 0}
+.err{color:var(--err);font-size:.84rem;margin:8px 0}
+
+.poem-item{padding:12px 0;border-bottom:1px solid var(--line)}
+.poem-item:last-child{border-bottom:0}
+.poem-title{font-weight:700;margin-bottom:4px}
+.poem-body{white-space:pre-line;font-size:.92rem}
+mark.hit{background:var(--muted-soft);color:var(--text);padding:0 2px;border-radius:3px}
+
+.threads{display:flex;flex-direction:column;gap:2px;margin:10px 0}
+.thread-item{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:10px 6px;border-bottom:1px solid var(--line);cursor:pointer;
+}
+.thread-item:hover{background:var(--muted-soft)}
+.thread-item.on{border-inline-start:2px solid var(--slate);padding-inline-start:10px}
+.thread-main{min-width:0;flex:1}
+.thread-title{font-weight:700;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thread-preview{font-size:.8rem;color:var(--text-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.msgs{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.msg{padding:10px 12px;border-radius:10px;border:1px solid var(--line);white-space:pre-wrap;font-size:.92rem}
+.msg.user{background:var(--surface);align-self:flex-end;max-width:88%}
+.msg.assistant{background:var(--surface-elevated);align-self:flex-start;max-width:94%}
+
+.composer{display:flex;gap:8px;align-items:flex-end;margin-top:10px}
+.composer textarea{
+  flex:1;min-height:44px;max-height:160px;resize:vertical;
+  background:transparent;border:0;border-bottom:1px solid var(--border);
+  padding:8px 4px;font-size:15px;outline:none;
+}
+.composer textarea:focus-visible{border-bottom-color:var(--amber)}
+
+.modal-backdrop{
+  position:fixed;inset:0;z-index:90;background:var(--backdrop);
+  backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;
+}
+.sheet{
+  width:100%;max-width:700px;background:var(--bg);border-top:1px solid var(--line);
+  border-radius:20px 20px 0 0;padding:14px 20px calc(22px + env(safe-area-inset-bottom));
+  max-height:86vh;overflow-y:auto;
+}
+.set-field{display:flex;flex-direction:column;gap:4px;margin:10px 0}
+.set-field label{font-size:.8rem;font-weight:700;color:var(--text-soft)}
+.set-field input{
+  background:transparent;border:0;border-bottom:1px solid var(--border);
+  padding:8px 4px;font-size:14px;outline:none;
+}
+.set-field input:focus-visible{border-bottom-color:var(--amber)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Atelier</h1>
+  <div class="head-r">
+    <button type="button" class="icon-btn" id="gearBtn" aria-label="Paramètres">
+      <span class="api-dot" id="apiDot"></span>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l-.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="pad">
+  <div class="seg" id="mainSeg">
+    <button type="button" class="on" data-tab="fa_syn">فارسی</button>
+    <button type="button" data-tab="fr_dict">Dictionnaire</button>
+    <button type="button" data-tab="ecrire">Écrire</button>
+    <span class="ink" id="mainInk"></span>
+  </div>
+
+  <section id="tab_fa_syn">
+    <div class="row">
+      <div class="search-field fa-mode" id="faFieldWrap">
+        <input id="queryInput" dir="rtl" placeholder="جست‌وجوی واژه یا بیت...">
+      </div>
+      <button type="button" class="btn-action" id="faSearchBtn">جست‌وجوی واژه</button>
+      <button type="button" class="btn-action" id="poemRandBtn">چکامهٔ گذرا</button>
+      <button type="button" class="btn-action" id="poemSearchBtn">جست‌وجوی چکامه</button>
+      <button type="button" class="btn-danger" id="faClearBtn">پاک کردن</button>
+    </div>
+    <div class="status" id="faStatus"></div>
+    <div id="faResult"></div>
+  </section>
+
+  <section id="tab_fr_dict" hidden>
+    <div class="row">
+      <div class="search-field">
+        <input id="frInput" placeholder="Mot ou verbe français...">
+      </div>
+      <button type="button" class="btn-action" id="frSearchBtn">Rechercher</button>
+      <button type="button" class="btn-action" id="frConjBtn">Analyse complète</button>
+      <button type="button" class="btn-danger" id="frClearBtn">Effacer</button>
+    </div>
+    <div class="status" id="frStatus"></div>
+    <div id="frResult"></div>
+  </section>
+
+  <section id="tab_ecrire" hidden>
+    <div class="row">
+      <input class="field-line" id="threadTitleInput" placeholder="Nom ou sujet de la conversation..." style="flex:1;min-width:180px">
+      <button type="button" class="btn-action" id="newThreadBtn">Nouveau fil</button>
+      <button type="button" class="btn-danger" id="delThreadBtn">Supprimer</button>
+    </div>
+    <div class="threads" id="threads"></div>
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title" id="activeThreadTitle">Fil actif</span>
+        <div class="row" style="margin:0">
+          <button type="button" class="btn-action" id="quickRewriteBtn">Reformuler</button>
+          <button type="button" class="btn-danger" id="clearMsgsBtn">Effacer</button>
+        </div>
+      </div>
+      <div class="msgs" id="msgs"></div>
+      <div class="composer">
+        <textarea id="msgInput" placeholder="Écrire un message ou coller un brouillon..."></textarea>
+        <button type="button" class="btn-action" id="sendMsgBtn">Envoyer</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="modal-backdrop" id="settingsModal" hidden>
+  <div class="sheet">
+    <div class="card-head">
+      <span class="card-title">Paramètres API</span>
+      <button type="button" class="btn-danger" id="closeSettingsBtn">Fermer</button>
+    </div>
+    <div class="set-field">
+      <label for="geminiKeyInput">Clé Gemini</label>
+      <input type="password" id="geminiKeyInput" autocomplete="off">
+    </div>
+    <div class="set-field">
+      <label for="groqKeyInput">Clé Groq (Whisper / LLM)</label>
+      <input type="password" id="groqKeyInput" autocomplete="off">
+    </div>
+    <div class="set-field">
+      <label for="openrouterKeyInput">Clé OpenRouter</label>
+      <input type="password" id="openrouterKeyInput" autocomplete="off">
+    </div>
+    <div class="row">
+      <button type="button" class="btn-action" id="saveSettingsBtn">Enregistrer</button>
+      <button type="button" class="btn-danger" id="clearKeysBtn">Supprimer les clés</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const STORE_KEYS = {
+  gemini: 'dictionary_api_key',
+  groq: 'atelier_groq_key',
+  openrouter: 'atelier_openrouter_key',
+  threads: 'atelier_threads_v1',
+  activeThread: 'atelier_active_thread_v1',
+  notes: 'atelier_poem_notes_v1'
+};
+const ZARA_SYSTEM = "Tu es l'assistant d'écriture de Ramin Rajaeipanah. Réponds en français naturel et précis, avec des verbes et adjectifs au masculin pour Ramin.";
+const CONJ_SYSTEM = "Analyse grammaticale et conjugaison complète du mot ou verbe français demandé.";
+
+let currentTab = 'fa_syn';
+let threads = [];
+let activeThreadId = null;
+
+function moveInk(){
+  const seg = $('mainSeg');
+  const ink = $('mainInk');
+  const active = seg.querySelector('button.on');
+  if(!active || !ink) return;
+  ink.style.width = active.offsetWidth + 'px';
+  ink.style.transform = `translateX(${active.offsetLeft}px)`;
+}
+
+function syncApiDot(){
+  const hasAny = Boolean(
+    localStorage.getItem(STORE_KEYS.gemini) ||
+    localStorage.getItem(STORE_KEYS.groq) ||
+    localStorage.getItem(STORE_KEYS.openrouter)
+  );
+  $('apiDot').classList.toggle('ready', hasAny);
+}
+
+function setTab(tab){
+  currentTab = tab;
+  document.querySelectorAll('#mainSeg button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  $('tab_fa_syn').hidden = tab !== 'fa_syn';
+  $('tab_fr_dict').hidden = tab !== 'fr_dict';
+  $('tab_ecrire').hidden = tab !== 'ecrire';
+  requestAnimationFrame(moveInk);
+}
+
+function buildFaTermRegex(term){
+  const esc = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(${esc})`, 'g');
+}
+
+function highlightFaText(text, term){
+  if(!term) return document.createTextNode(text);
+  const frag = document.createDocumentFragment();
+  const re = buildFaTermRegex(term);
+  let last = 0, m;
+  while((m = re.exec(text)) !== null){
+    if(m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+    const mark = document.createElement('mark');
+    mark.className = 'hit';
+    mark.textContent = m[0];
+    frag.appendChild(mark);
+    last = m.index + m[0].length;
+  }
+  if(last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+  return frag;
+}
+
+function getPoemNotes(){
+  try{ return JSON.parse(localStorage.getItem(STORE_KEYS.notes) || '{}'); }catch(_){ return {}; }
+}
+
+function savePoemNote(id, note){
+  const all = getPoemNotes();
+  if(note) all[id] = note; else delete all[id];
+  localStorage.setItem(STORE_KEYS.notes, JSON.stringify(all));
+}
+
+function renderPoems(poems, term){
+  const box = $('faResult');
+  box.innerHTML = '';
+  if(!Array.isArray(poems) || !poems.length){
+    box.innerHTML = '<div class="card"><span class="meta">نتیجه‌ای یافت نشد.</span></div>';
+    return;
+  }
+  const notes = getPoemNotes();
+  poems.forEach((p, idx) => {
+    const id = String(p.id || p.url || idx);
+    const card = document.createElement('div');
+    card.className = 'poem-item';
+    const title = document.createElement('div');
+    title.className = 'poem-title';
+    title.textContent = p.title || p.fullTitle || 'بیت / شعر';
+    const body = document.createElement('div');
+    body.className = 'poem-body';
+    body.appendChild(highlightFaText(p.plainText || p.excerpt || p.text || '', term));
+    const noteRow = document.createElement('div');
+    noteRow.className = 'row';
+    const noteInp = document.createElement('input');
+    noteInp.className = 'field-line';
+    noteInp.dir = 'rtl';
+    noteInp.placeholder = 'یادداشت کوتاه...';
+    noteInp.value = notes[id] || '';
+    const saveBtn = document.createElement('button');
+    saveBtn.type = 'button';
+    saveBtn.className = 'btn-action';
+    saveBtn.textContent = 'ذخیره یادداشت';
+    saveBtn.onclick = () => { savePoemNote(id, noteInp.value.trim()); $('faStatus').textContent = 'یادداشت ذخیره شد.'; };
+    noteRow.append(noteInp, saveBtn);
+    card.append(title, body, noteRow);
+    box.appendChild(card);
+  });
+}
+
+async function searchGanjoor(){
+  const term = $('queryInput').value.trim();
+  if(!term) return;
+  $('faStatus').textContent = 'در حال جست‌وجو در گنجور...';
+  try{
+    const res = await fetch(`https://api.ganjoor.net/api/ganjoor/poems/search?term=${encodeURIComponent(term)}&pageNumber=1&pageSize=10`);
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    renderPoems(data.poems || data || [], term);
+    $('faStatus').textContent = '';
+  }catch(err){
+    $('faStatus').textContent = '';
+    $('faResult').innerHTML = `<div class="err">خطا در جست‌وجو: ${err.message}</div>`;
+  }
+}
+
+async function randomPoem(){
+  $('faStatus').textContent = 'در حال دریافت چکامهٔ گذرا...';
+  try{
+    const res = await fetch('https://api.ganjoor.net/api/ganjoor/poem/random');
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    const p = await res.json();
+    const plainText = (p.verses || []).map(v => v.text).join('\n');
+    renderPoems([{ id: p.id, title: p.title || p.fullTitle, plainText }], '');
+    $('faStatus').textContent = '';
+  }catch(err){
+    $('faStatus').textContent = '';
+    $('faResult').innerHTML = `<div class="err">خطا: ${err.message}</div>`;
+  }
+}
+
+async function callGemini(prompt, systemInstruction){
+  const key = localStorage.getItem(STORE_KEYS.gemini) || '';
+  if(!key) throw new Error('Clé Gemini manquante.');
+  const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+    body: JSON.stringify({
+      systemInstruction: systemInstruction ? { parts: [{ text: systemInstruction }] } : undefined,
+      contents: [{ role: 'user', parts: [{ text: prompt }] }]
+    })
+  });
+  const j = await res.json().catch(() => ({}));
+  if(!res.ok) throw new Error(j.error?.message || ('HTTP ' + res.status));
+  return (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+}
+
+async function runFrenchDict(mode){
+  const word = $('frInput').value.trim();
+  if(!word) return;
+  $('frStatus').textContent = mode === 'conj' ? 'Analyse en cours...' : 'Recherche en cours...';
+  try{
+    if(mode === 'dict'){
+      const res = await fetch(`https://fr.wiktionary.org/api/rest_v1/page/summary/${encodeURIComponent(word)}`);
+      if(res.ok){
+        const j = await res.json();
+        if(j.extract){
+          $('frResult').innerHTML = `<div class="card"><div class="card-title">${j.title || word}</div><div class="poem-body">${j.extract}</div></div>`;
+          $('frStatus').textContent = '';
+          return;
+        }
+      }
+    }
+    const txt = await callGemini(
+      mode === 'conj' ? `Conjugue et analyse : ${word}` : `Définis brièvement en français : ${word}`,
+      mode === 'conj' ? CONJ_SYSTEM : ZARA_SYSTEM
+    );
+    $('frResult').innerHTML = `<div class="card"><div class="poem-body">${txt.replace(/</g,'&lt;')}</div></div>`;
+    $('frStatus').textContent = '';
+  }catch(err){
+    $('frStatus').textContent = '';
+    $('frResult').innerHTML = `<div class="err">${err.message}</div>`;
+  }
+}
+
+function loadThreads(){
+  try{ threads = JSON.parse(localStorage.getItem(STORE_KEYS.threads) || '[]'); }catch(_){ threads = []; }
+  if(!threads.length){
+    threads = [{ id: 't-' + Date.now(), title: 'Général', messages: [] }];
+    saveThreads();
+  }
+  activeThreadId = localStorage.getItem(STORE_KEYS.activeThread) || threads[0].id;
+  if(!threads.some(t => t.id === activeThreadId)) activeThreadId = threads[0].id;
+}
+
+function saveThreads(){
+  localStorage.setItem(STORE_KEYS.threads, JSON.stringify(threads));
+  localStorage.setItem(STORE_KEYS.activeThread, activeThreadId || '');
+}
+
+function currentThread(){
+  return threads.find(t => t.id === activeThreadId) || threads[0];
+}
+
 function renderThreads(){
-  const box=document.getElementById("threads");
-  if(!box)return;
-  box.innerHTML="";
-  threads.forEach(th=>{
-    const item=document.createElement("div");
-    item.className="thread-item";
-    const title=document.createElement("div");
-    title.className="thread-title";
-    title.textContent=th.title||th.recipient||"Sans titre";
-    const preview=document.createElement("div");
-    preview.className="thread-preview";
-    const lastMsg=(th.messages||[]).slice(-1)[0];
-    preview.textContent=lastMsg?lastMsg.text:"";
-    item.append(title,preview);
-    item.onclick=()=>openThread(th.id);
+  const box = $('threads');
+  box.innerHTML = '';
+  threads.forEach(t => {
+    const item = document.createElement('div');
+    item.className = 'thread-item' + (t.id === activeThreadId ? ' on' : '');
+    const main = document.createElement('div');
+    main.className = 'thread-main';
+    const title = document.createElement('div');
+    title.className = 'thread-title';
+    title.textContent = t.title || 'Sans titre';
+    const last = t.messages[t.messages.length - 1];
+    const preview = document.createElement('div');
+    preview.className = 'thread-preview';
+    preview.textContent = last ? last.text : 'Aucun message';
+    main.append(title, preview);
+    item.append(main);
+    item.onclick = () => { activeThreadId = t.id; saveThreads(); renderThreads(); renderMsgs(); };
     box.appendChild(item);
   });
 }
-function syncDictionaryModeUI(){
-  const isFa=currentMode==="fa_syn";
-  document.body.classList.toggle("fa-mode",isFa);
-  const q=document.getElementById("queryInput");
-  if(q)q.classList.toggle("fa-clean",isFa);
+
+function renderMsgs(){
+  const t = currentThread();
+  $('activeThreadTitle').textContent = t.title || 'Fil actif';
+  $('threadTitleInput').value = t.title || '';
+  const box = $('msgs');
+  box.innerHTML = '';
+  t.messages.forEach(m => {
+    const d = document.createElement('div');
+    d.className = 'msg ' + m.role;
+    d.textContent = m.text;
+    box.appendChild(d);
+  });
 }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', 'Vazirmatn', -apple-system, sans-serif;
-      line-height: 1.58;
-      font-variant-numeric: tabular-nums;
-      padding: env(safe-area-inset-top) 0 calc(76px + env(safe-area-inset-bottom));
-      -webkit-font-smoothing: antialiased;
-    }
-
-    button, input, textarea, select { font-family: inherit; color: inherit; }
-    button { cursor: pointer; transition: transform 160ms var(--ease), color 180ms var(--ease), background-color 180ms var(--ease), border-color 180ms var(--ease), opacity 180ms var(--ease); }
-    button:hover:not(:disabled) { color: var(--slate); }
-    button:focus-visible { outline: 1.5px solid var(--amber); outline-offset: 2px; }
-    button:active:not(:disabled) { transform: scale(0.97); }
-    [hidden] { display: none !important; }
-
-    .container { max-width: 680px; margin: 0 auto; padding: 14px 18px 24px; }
-
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-    .brand { font-weight: 800; font-size: 1.24rem; letter-spacing: -0.045em; }
-    .header-actions { display: flex; align-items: center; gap: 8px; }
-    .head-sep { width: 1px; height: 16px; background: var(--border); flex: none; }
-
-    .icon-btn {
-      position: relative;
-      display: grid;
-      place-items: center;
-      width: 36px;
-      height: 36px;
-      background: none;
-      border: 0;
-      border-radius: 10px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-    .icon-btn:hover { background: var(--muted-soft); }
-    .icon-btn.active { color: var(--amber); }
-
-    .api-dot { position: absolute; top: 6px; right: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--text-soft); opacity: 0.45; }
-    .api-dot.ready { background: var(--slate); opacity: 1; }
-
-    .ink-bar {
-      position: relative;
-      display: flex;
-      gap: 18px;
-      padding: 0;
-      margin-bottom: 10px;
-      background: none;
-      border: 0;
-      border-bottom: 1px solid var(--line);
-    }
-    .ink-bar button {
-      position: relative;
-      padding: 9px 2px;
-      background: none;
-      border: 0;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--text-soft);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .ink-bar button.active, .ink-bar button.on { color: var(--text); }
-    .ink-bar .ink {
-      position: absolute;
-      bottom: -1px;
-      left: 0;
-      height: 2px;
-      width: 0;
-      background: var(--slate);
-      transform: translateX(0);
-      transition: transform 260ms var(--ease), width 260ms var(--ease), background-color 220ms var(--ease);
-      pointer-events: none;
-    }
-    .ink-bar.terra .ink { background: var(--muted); }
-
-    .mode-hint { display: flex; justify-content: space-between; align-items: center; min-height: 12px; margin-bottom: 6px; padding: 0 2px; font-size: 0.76rem; color: var(--text-soft); }
-
-    .input-group { position: relative; margin-bottom: 12px; }
-
-    textarea {
-      width: 100%;
-      min-height: 100px;
-      padding: 12px 14px 56px;
-      background: none;
-      border: 0;
-      border-bottom: 1px solid var(--border);
-      border-radius: 0;
-      font-size: 1rem;
-      line-height: 1.55;
-      resize: none;
-      outline: none;
-      transition: border-color 180ms var(--ease);
-    }
-    body.parsi-mode #queryInput {
-      min-height: 164px;
-      padding-bottom: 84px;
-    }
-    textarea:focus { background: none; border-bottom-color: var(--amber); }
-    textarea::placeholder { color: var(--text-soft); opacity: 0.85; }
-
-    .auto-grow { overflow-y: hidden; max-height: 45vh; }
-    .field-wrap { position: relative; margin-bottom: 8px; }
-    .field-wrap > textarea { margin-bottom: 0; }
-    .mini-clear {
-      position: absolute;
-      top: 8px;
-      inset-inline-end: 4px;
-      padding: 2px 6px;
-      background: none;
-      border: 0;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--text-soft);
-    }
-    .mini-clear:hover { color: var(--muted); }
-
-    .input-actions { position: absolute; bottom: 8px; left: 4px; right: 4px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; pointer-events: none; }
-    .input-actions > * { pointer-events: auto; }
-    .clear-btn { padding: 6px 6px; background: none; border: 0; color: var(--text-soft); font-size: 0.8rem; font-weight: 600; }
-    .clear-btn:hover { color: var(--muted); }
-    .poem-btn { padding: 6px 4px; background: none; border: 0; font-size: 0.78rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
-    .poem-btn:disabled { opacity: 0.4; }
-    .poem-poet {
-      height: 28px;
-      max-width: 128px;
-      padding: 0 6px;
-      background: transparent;
-      border: 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--text-soft);
-      outline: none;
-    }
-    .submit-btn { padding: 6px 4px; background: none; color: var(--slate); border: 0; border-bottom: 1.5px solid var(--slate); border-radius: 0; font-size: 0.84rem; font-weight: 800; line-height: 1.25; margin-inline-start: auto; }
-    .submit-btn:disabled { opacity: 0.35; }
-
-    .history-wrap { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; margin-bottom: 12px; }
-    .history-bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .history-action-btn { padding: 4px 2px; background: none; border: 0; font-size: 0.76rem; font-weight: 700; color: var(--slate); white-space: nowrap; }
-    .history-action-btn.danger { color: var(--muted); }
-    .chips { display: flex; flex-wrap: wrap; gap: 10px; max-height: 76px; overflow-y: auto; scrollbar-width: none; padding-bottom: 2px; }
-    .chips::-webkit-scrollbar { display: none; }
-    .modal .chips { max-height: none; overflow: visible; }
-
-    .result { display: flex; flex-direction: column; gap: 10px; animation: fadeUp 220ms var(--ease); }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .result-header { display: flex; flex-direction: column; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
-    .result-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .result-meta { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex: 1 1 180px; }
-    .result-query { font-size: 1.16rem; font-weight: 700; letter-spacing: -0.02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .result-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-
-    .tool-btn { padding: 5px 4px; background: none; border: 0; font-size: 0.8rem; font-weight: 700; color: var(--text-soft); white-space: nowrap; }
-    .tool-btn.active { color: var(--slate); border-bottom: 1.5px solid var(--slate); border-radius: 0; }
-
-    .more-wrap { position: relative; }
-    .more-menu {
-      position: absolute;
-      inset-inline-end: 0;
-      top: calc(100% + 6px);
-      z-index: 30;
-      min-width: 170px;
-      padding: 6px;
-      background: var(--glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      box-shadow: 0 12px 28px var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .more-menu button { width: 100%; text-align: start; padding: 9px 12px; background: none; border: 0; border-radius: 10px; font-size: 0.82rem; font-weight: 600; }
-    .more-menu button:hover { background: var(--surface-hover); }
-
-    .section-nav {
-      position: sticky;
-      top: calc(6px + env(safe-area-inset-top));
-      z-index: 20;
-      display: flex;
-      gap: 12px;
-      padding: 6px 2px;
-      background: var(--glass);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--line);
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .section-nav::-webkit-scrollbar { display: none; }
-
-    .nav-pill {
-      flex: none;
-      padding: 4px 2px;
-      background: none;
-      border: 0;
-      border-bottom: 1.5px solid transparent;
-      border-radius: 0;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--text-soft);
-      white-space: nowrap;
-    }
-    .section-nav .nav-pill { max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
-    .nav-pill.active { color: var(--text); border-bottom-color: var(--muted); }
-
-    .result-card { padding: 12px 2px 18px; background: none; border: 0; font-size: 0.96rem; line-height: 1.72; overflow-x: auto; }
-    .result-card section { padding: 4px; border-radius: 8px; transition: background-color 380ms var(--ease), opacity 320ms var(--ease); }
-    .result-card.spotlight section:not(.flash) { opacity: 0.42; }
-    .result-card section.flash { background: var(--muted-soft); }
-    .result-card section + section { margin-top: 20px; }
-
-    .result-card h2 {
-      margin-bottom: 10px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--line);
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: var(--slate);
-    }
-    .result-card h3 { margin: 16px 0 8px; font-size: 0.86rem; font-weight: 700; color: var(--muted); letter-spacing: 0.02em; }
-    .result-card p { margin-bottom: 8px; }
-    .result-card ul, .result-card ol { margin: 4px 0 12px; padding-inline-start: 18px; }
-    .result-card section > ul { padding: 0; list-style: none; }
-    .result-card section > ul > li { padding: 12px 0; border-bottom: 1px solid var(--line); }
-    .result-card section > ul > li:last-child { border-bottom: none; }
-    .result-card li > ul { margin: 8px 0 0; padding-inline-start: 12px; border-inline-start: 2px solid var(--line); list-style: none; color: var(--text-soft); }
-    .result-card li > ul > li + li { margin-top: 3px; }
-    .result-card strong { color: var(--muted); }
-    .result-card a { color: var(--slate); text-decoration: underline; text-underline-offset: 3px; }
-
-    .poem-hit { padding: 12px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
-    .poem-hit:last-child { border-bottom: none; }
-    .poem-hit-head { font-weight: 700; font-size: 0.92rem; color: var(--text); display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; }
-    .poem-hit-count { font-size: 0.75rem; font-weight: 600; color: var(--slate); }
-    .poem-hit-excerpt { font-size: 0.92rem; color: var(--text-soft); white-space: pre-line; }
-    .poem-hit-excerpt mark, .poem-full-box mark { background: var(--muted-soft); color: var(--text); padding: 1px 4px; border-radius: 5px; font-weight: 700; }
-    .poem-hit-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .poem-mini-btn { padding: 4px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; font-size: 0.74rem; font-weight: 600; color: var(--text); }
-    .poem-full-box { margin-top: 6px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; white-space: pre-line; font-size: 0.92rem; }
-    .poem-full-line.hit-line { background: var(--muted-soft); border-radius: 6px; padding: 2px 6px; margin: 2px 0; }
-
-    .notes-filter { position: relative; display: flex; gap: 14px; margin-bottom: 10px; border-bottom: 1px solid var(--line); }
-    .notes-filter button { position: relative; padding: 6px 2px; background: none; border: 0; font-size: 0.78rem; font-weight: 600; color: var(--text-soft); }
-    .notes-filter button.on { color: var(--text); }
-    .notes-filter .ink { position: absolute; bottom: -1px; left: 0; height: 2px; width: 0; background: var(--muted); transition: transform 240ms var(--ease), width 240ms var(--ease); }
-
-    .result-card table {
-      display: block;
-      width: 100%;
-      margin: 12px 0 16px;
-      border-collapse: collapse;
-      font-size: 0.85rem;
-      overflow-x: auto;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-    .result-card th, .result-card td { padding: 8px 11px; border-bottom: 1px solid var(--line); text-align: start; white-space: nowrap; }
-    .result-card th { position: sticky; top: 0; background: var(--bg); font-weight: 700; color: var(--slate); }
-
-    .say-btn { margin-inline-start: 8px; padding: 1px 8px; background: none; border: 1px solid var(--border); border-radius: 999px; font-size: 0.7rem; font-weight: 600; vertical-align: middle; }
-    .say-btn.playing { background: var(--text); color: var(--bg); border-color: var(--text); }
-
-    .nuance-jump { margin-inline-start: auto; padding: 4px 10px; background: var(--muted-soft); border: 1px solid var(--border); border-radius: 999px; font-size: 0.72rem; font-weight: 700; color: var(--slate); white-space: nowrap; }
-
-    .summary .section-nav,
-    .summary section:not([data-summary]),
-    .summary section[data-summary="example"] > ul > li + li { display: none; }
-
-    .loading { display: flex; flex-direction: column; gap: 10px; padding: 18px 4px; }
-    .loading-text { font-size: 0.8rem; color: var(--amber); }
-    .skeleton { height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--surface) 25%, var(--shimmer) 50%, var(--surface) 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; }
-    @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
-
-    .error-box { margin-bottom: 12px; padding: 8px 0 8px 12px; background: none; color: var(--error-text); border: 0; border-inline-start: 2px solid var(--error-border); font-size: 0.86rem; }
-
-    .modal-backdrop { position: fixed; inset: 0; z-index: 100; display: flex; align-items: flex-end; justify-content: center; background: var(--backdrop); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-    .modal { width: 100%; max-width: 620px; max-height: 88dvh; overflow-y: auto; padding: 14px 20px calc(22px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--border); border-radius: 20px 20px 0 0; box-shadow: 0 -16px 40px var(--shadow); animation: fadeUp 200ms var(--ease); }
-    .modal::before { content: ""; display: block; width: 34px; height: 3px; margin: 0 auto 12px; border-radius: 999px; background: var(--border); }
-    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-    .modal h2 { font-size: 1rem; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
-    .modal-reset { padding: 4px 2px; background: none; border: 0; border-bottom: 1px solid var(--border); font-size: 0.76rem; font-weight: 700; color: var(--muted); }
-    .modal p { margin-bottom: 10px; font-size: 0.8rem; line-height: 1.5; color: var(--text-soft); }
-    .modal label { display: block; margin-bottom: 4px; font-size: 0.74rem; font-weight: 700; color: var(--text-soft); }
-    .modal input { width: 100%; margin-bottom: 8px; padding: 8px 4px; background: none; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; font-size: 0.9rem; outline: none; direction: ltr; }
-    .modal input:focus, .modal textarea:focus { border-bottom-color: var(--amber); }
-    .modal textarea { min-height: 64px; padding: 8px 4px; font-size: 14px; margin-bottom: 10px; }
-    .modal-actions { display: flex; gap: 16px; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
-    .modal-actions button { flex: 1; padding: 10px 6px; background: none; border: 0; font-weight: 700; font-size: 0.88rem; color: var(--text-soft); }
-    .modal-actions .primary { color: var(--slate); font-weight: 800; border-bottom: 1.5px solid var(--slate); border-radius: 0; }
-    .modal .link { background: none; border-color: transparent; color: var(--text-soft); }
-
-    .api-compact { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
-    .api-tabs { display: flex; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
-    .api-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 2px; border-radius: 0; font-size: 0.78rem; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--text-soft); }
-    .api-chip.on { border-bottom-color: var(--muted); color: var(--muted); font-weight: 700; }
-    .api-chip i { width: 6px; height: 6px; border-radius: 50%; background: var(--border); display: inline-block; }
-    .api-chip i.set { background: var(--slate); }
-    .api-field-row { display: flex; gap: 10px; align-items: center; }
-    .api-field-row input { margin-bottom: 0; flex: 1; }
-    .api-mini { padding: 5px 4px; border-radius: 0; font-size: 0.76rem; font-weight: 700; background: none; border: 0; border-bottom: 1px solid var(--border); color: var(--slate); white-space: nowrap; }
-
-    .sheet-group { border: 0; border-top: 1px solid var(--line); margin-bottom: 8px; }
-    .sheet-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; }
-    .sheet-row + .sheet-row { border-top: 1px solid var(--line); }
-    .sheet-row-col { display: flex; flex-direction: column; gap: 6px; padding: 10px 0; }
-    .sheet-row-col + .sheet-row-col { border-top: 1px solid var(--line); }
-    .sheet-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-soft); }
-    .sheet-title { font-size: 0.88rem; font-weight: 600; }
-    .sheet-sub { font-size: 0.75rem; color: var(--text-soft); }
-    .sheet-seg { display: flex; gap: 12px; flex-wrap: wrap; padding: 4px 0; }
-    .sheet-seg button { padding: 5px 2px; background: none; border: 0; border-bottom: 1.5px solid transparent; font-size: 0.78rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
-    .sheet-seg button.on { color: var(--muted); border-bottom-color: var(--muted); font-weight: 800; }
-
-    .switch { position: relative; flex: none; width: 44px; height: 26px; padding: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; }
-    .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--text-soft); transition: transform 180ms var(--ease), background-color 180ms var(--ease); }
-    .switch.on { background: var(--slate); border-color: var(--slate); }
-    .switch.on::after { transform: translateX(18px); background: var(--bg); }
-
-    .nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 6px 12px calc(6px + env(safe-area-inset-bottom)); background: var(--glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-top: 1px solid var(--line); transition: transform 220ms var(--ease), opacity 220ms var(--ease); }
-    body.focus-mode .nav { transform: translateY(100%); opacity: 0; pointer-events: none; }
-    body.focus-mode .input-group, body.focus-mode .tabs, body.focus-mode .history-wrap, body.focus-mode .mode-hint { display: none; }
-    .nav button { padding: 9px; background: none; border: 0; border-top: 2px solid transparent; font-weight: 600; font-size: 0.84rem; color: var(--text-soft); }
-    .nav .on { color: var(--text); border-top-color: var(--slate); border-radius: 0; }
-
-    .view textarea { min-height: 72px; padding: 12px 4px; margin-bottom: 8px; font-size: 0.98rem; }
-    .row { display: flex; gap: 12px; justify-content: flex-end; align-items: center; margin-bottom: 12px; min-width: 0; }
-    .row .start { margin-inline-end: auto; padding-inline: 2px; min-width: 0; flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; }
-    .pill { padding: 6px 4px; background: none; border: 0; border-bottom: 1.5px solid transparent; border-radius: 0; font-weight: 700; font-size: 0.84rem; color: var(--text-soft); white-space: nowrap; flex-shrink: 0; }
-    .pill.main { color: var(--slate); font-weight: 800; border-bottom-color: var(--slate); }
-    .pill.rec { display: inline-flex; align-items: center; gap: 7px; color: var(--error-text); border-bottom-color: var(--amber); }
-    .rec-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); animation: pulse 1s infinite ease-in-out; }
-    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.75); } }
-    .pill:disabled { opacity: 0.35; }
-
-    .chat-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
-    .chat-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
-    .chat-title { font-size: 0.88rem; font-weight: 700; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .chat-tags { font-size: 0.72rem; font-weight: 500; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    .chat { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
-    .me { align-self: flex-end; max-width: 86%; padding: 8px 12px; background: var(--surface); border-radius: 14px 14px 4px 14px; white-space: pre-wrap; font-size: 0.94rem; }
-    .bot { align-self: stretch; white-space: normal; padding: 10px 2px; border-bottom: 1px solid var(--line); }
-    .bot .mail-badge { display: inline-block; margin-bottom: 6px; padding: 2px 0; border-bottom: 1px solid var(--muted); font-size: 0.76rem; font-weight: 700; color: var(--muted); }
-    .bot .text { margin-bottom: 6px; font-size: 0.95rem; line-height: 1.6; }
-    .bot .text p:last-child { margin-bottom: 0; }
-    .bot .note-text { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); font-size: 0.86rem; color: var(--text-soft); }
-    .bot .tools { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; align-items: center; }
-    .bot .quick-bar { display: flex; gap: 10px; margin-top: 6px; flex-wrap: wrap; }
-    .quick-pill { padding: 3px 2px; background: none; border: 0; border-bottom: 1px solid var(--border); font-size: 0.72rem; font-weight: 600; color: var(--text-soft); }
-    .quick-pill:hover { color: var(--slate); border-bottom-color: var(--slate); }
-
-    #threads { display: flex; flex-direction: column; margin-top: 12px; border-top: 1px solid var(--line); }
-    .thread { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 2px; border-bottom: 1px solid var(--line); }
-    .thread .open { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 0; background: none; border: 0; text-align: start; }
-    .thread .t-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
-    .thread .open strong { color: var(--text); font-size: 0.9rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-    .thread .open .t-date { flex-shrink: 0; font-size: 0.72rem; font-weight: 600; color: var(--muted); direction: ltr; }
-    .thread .open .t-preview { width: 100%; font-size: 0.82rem; color: var(--text-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .thread .t-del { flex-shrink: 0; padding: 5px 6px; background: none; border: 0; font-size: 0.74rem; font-weight: 600; color: var(--error-text); }
-    .note { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <div class="brand">Atelier</div>
-      <div class="header-actions">
-        <button class="icon-btn" id="focusBtn" type="button" title="Mode lecture" aria-label="Mode lecture" hidden>
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
-            <circle cx="12" cy="12" r="3"/>
-          </svg>
-        </button>
-        <span class="head-sep" aria-hidden="true"></span>
-        <button class="icon-btn" id="settingsBtn" type="button" aria-label="Paramètres API">
-          <span class="api-dot" id="apiDot"></span>
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3"/>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l-.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-          </svg>
-        </button>
-      </div>
-    </header>
-
-    <div class="error-box" id="errorBox" hidden></div>
-
-    <div id="view-dict">
-      <div class="ink-bar tabs" id="dictTabs" role="tablist">
-        <button class="tab active" type="button" role="tab" data-mode="fr">Français</button>
-        <button class="tab" type="button" role="tab" data-mode="fa_syn">Parsi</button>
-      </div>
-
-      <div class="mode-hint" id="modeHint"></div>
-
-      <div class="input-group">
-        <textarea id="queryInput"></textarea>
-        <div class="input-actions">
-          <button class="clear-btn" id="clearBtn" type="button">Effacer</button>
-          <select class="poem-poet" id="poemPoetSelect" aria-label="سراینده گنجور" hidden>
-            <option value="">همه سرایندگان</option>
-          </select>
-          <button class="poem-btn" id="poemSearchBtn" type="button" hidden>جست‌وجوی چکامه</button>
-          <button class="poem-btn" id="randomPoemBtn" type="button" hidden>چکامهٔ گذرا</button>
-          <button class="submit-btn" id="submitBtn" type="button">Rechercher</button>
-        </div>
-      </div>
-
-      <div class="loading" id="loadingBox" hidden>
-        <div class="loading-text" id="loadingText" hidden></div>
-        <div class="skeleton" style="width: 40%"></div>
-        <div class="skeleton"></div>
-        <div class="skeleton" style="width: 75%"></div>
-        <div class="skeleton"></div>
-      </div>
-
-      <div class="history-wrap" id="historyWrap">
-        <div class="history-bar" id="historyBar"></div>
-        <div class="chips" id="history"></div>
-      </div>
-
-      <div class="result" id="result" hidden>
-        <div class="result-header">
-          <div class="result-top">
-            <div class="result-meta">
-              <span class="result-query" id="resultQuery" dir="auto"></span>
-            </div>
-            <div class="result-actions">
-              <button class="tool-btn" id="speakBtn" type="button">Audio</button>
-              <button class="tool-btn" id="summaryBtn" type="button">Synthèse</button>
-              <div class="more-wrap">
-                <button class="tool-btn" id="moreBtn" type="button" aria-expanded="false">•••</button>
-                <div class="more-menu" id="moreMenu" hidden>
-                  <button id="copyBtn" type="button">Copier</button>
-                  <button id="keepBtn" type="button">Garder</button>
-                  <button id="fullBtn" type="button" hidden>Analyse complète</button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="section-nav" id="sectionNav"></div>
-        </div>
-        <div class="result-card" id="resultCard"></div>
-      </div>
-    </div>
-
-    <div class="view" id="view-write" hidden>
-      <div class="ink-bar terra" id="writeSeg">
-        <button type="button" class="on" data-w="draft">Rédiger</button>
-        <button type="button" data-w="fix">Corriger mon texte</button>
-      </div>
-      <div id="writeForm">
-        <textarea id="person" dir="auto" rows="1" placeholder="Nom de la personne (facultatif)" style="min-height:0;padding-bottom:10px"></textarea>
-        <div class="field-wrap">
-          <textarea id="received" class="auto-grow" dir="auto" placeholder="Message reçu (facultatif)"></textarea>
-          <button type="button" class="mini-clear" data-clear-field="received" hidden>Effacer</button>
-        </div>
-        <textarea id="intent" class="auto-grow" dir="auto"></textarea>
-        <div class="row">
-          <button type="button" class="pill start opts-btn">Options</button>
-          <button type="button" class="pill" data-mic="intent" aria-label="Micro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" style="display:block"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
-          <button type="button" class="pill main" id="writeGo">Rédiger</button>
-        </div>
-      </div>
-      <div id="writeMore" hidden>
-        <div class="chat-top">
-          <div class="chat-meta">
-            <span class="chat-title" id="writeTitle" dir="auto"></span>
-            <span class="chat-tags" id="writeTags" hidden></span>
-          </div>
-          <button type="button" class="pill" id="writeNew">Retour</button>
-        </div>
-        <div class="chat" id="writeChat"></div>
-        <div class="field-wrap">
-          <textarea id="replyIn" class="auto-grow" dir="auto" placeholder="Réponse reçue (collez ici)"></textarea>
-          <button type="button" class="mini-clear" data-clear-field="replyIn" hidden>Effacer</button>
-        </div>
-        <textarea id="writeNext" class="auto-grow" dir="auto" placeholder="چه چیزی را تغییر بدهم؟ یا سؤالت را بپرس"></textarea>
-        <div class="row">
-          <button type="button" class="pill start opts-btn">Options</button>
-          <button type="button" class="pill" data-mic="writeNext" aria-label="Micro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" style="display:block"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
-          <button type="button" class="pill main" id="writeSend">Envoyer</button>
-        </div>
-      </div>
-      <div id="threads"></div>
-    </div>
-
-    <div class="view" id="view-talk" hidden>
-      <div class="chat" id="talkChat"></div>
-      <textarea id="talkInput" class="auto-grow" placeholder="Écrivez en français ou touchez Parler"></textarea>
-      <div class="row">
-        <button type="button" class="pill start" id="notesBtn">Carnet</button>
-        <button type="button" class="pill" id="talkNew">Nouveau</button>
-        <button type="button" class="pill" data-mic="talkInput" aria-label="Micro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" style="display:block"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
-        <button type="button" class="pill main" id="talkSend">Envoyer</button>
-      </div>
-    </div>
-  </div>
-
-  <nav class="nav" id="nav">
-    <button type="button" class="on" data-view="dict">Dictionnaire</button>
-    <button type="button" data-view="write">Écrire</button>
-    <button type="button" data-view="talk">Parler</button>
-  </nav>
-
-  <div class="modal-backdrop" id="optsModal" hidden>
-    <div class="modal">
-      <div class="modal-head">
-        <h2>Options</h2>
-        <button type="button" class="modal-reset" id="resetOptsBtn">Réinitialiser</button>
-      </div>
-      <div id="optsBody"></div>
-      <div hidden>
-        <select id="tone" aria-label="Ton"><option value="">auto</option><option>amical</option><option>professionnel</option><option>formel</option></select>
-        <select id="length" aria-label="Longueur"><option value="">auto</option><option>court</option><option>moyen</option><option>long</option></select>
-        <select id="address" aria-label="Adresse"><option value="">auto</option><option>tu</option><option>vous</option></select>
-        <select id="lang" aria-label="Langue"><option value="">auto</option><option>français</option><option>anglais</option></select>
-        <select id="format" aria-label="Format"><option value="">auto</option><option>message</option><option>email</option></select>
-      </div>
-      <div class="modal-actions"><button type="button" class="primary close">OK</button></div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="notesModal" hidden>
-    <div class="modal">
-      <div class="modal-head">
-        <h2>Carnet</h2>
-        <button type="button" class="pill main" id="reviewBtn">Réviser</button>
-      </div>
-      <div class="notes-filter" id="notesFilter">
-        <button type="button" class="on" data-nf="all">همه</button>
-        <button type="button" data-nf="poem">چکامه‌ها</button>
-        <button type="button" data-nf="talk">گفتگو</button>
-      </div>
-      <div id="notesBody"></div>
-      <div class="modal-actions"><button type="button" class="primary close">Fermer</button></div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="cardModal" hidden>
-    <div class="modal">
-      <div class="modal-head">
-        <h2>Révision</h2>
-      </div>
-      <div class="note" id="cardFront" dir="auto"></div>
-      <div class="note" id="cardBack" dir="auto" hidden></div>
-      <div class="modal-actions"><button type="button" class="close">Fermer</button><button type="button" id="flipBtn">Voir</button><button type="button" class="primary" id="nextBtn">Suivant</button></div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="settingsModal" hidden>
-    <div class="modal">
-      <div class="modal-head">
-        <h2>Paramètres API</h2>
-      </div>
-      <p>Clés stockées localement. En mode Auto, Gemini est prioritaire et Groq / OpenRouter servent de secours.</p>
-      <div class="sheet-seg" id="providerSeg" style="margin-bottom:10px">
-        <button type="button" data-provider="auto">Auto</button>
-        <button type="button" class="on" data-provider="gemini">Gemini</button>
-        <button type="button" data-provider="groq">Groq</button>
-        <button type="button" data-provider="openrouter">OpenRouter</button>
-      </div>
-      <div class="api-compact">
-        <div class="api-tabs" id="atelierKeyTabs">
-          <button type="button" class="api-chip on" data-k="gemini"><i id="aDotGemini"></i>Gemini</button>
-          <button type="button" class="api-chip" data-k="groq"><i id="aDotGroq"></i>Groq</button>
-          <button type="button" class="api-chip" data-k="openrouter"><i id="aDotOpenrouter"></i>OpenRouter</button>
-        </div>
-        <div class="api-field-row">
-          <input type="password" id="apiKeyInput" placeholder="AIzaSy...">
-          <input type="password" id="groqKeyInput" placeholder="gsk_..." hidden>
-          <input type="password" id="openrouterKeyInput" placeholder="sk-or-..." hidden>
-          <button type="button" class="api-mini" id="toggleAtelierKeyVis">Voir</button>
-        </div>
-      </div>
-      <label for="glossary">Glossaire Zara</label>
-      <textarea id="glossary" dir="auto" placeholder="Termes Zara en plus (un par ligne : terme : sens)"></textarea>
-      <div class="sheet-group">
-        <div class="sheet-row">
-          <div>
-            <div class="sheet-title">Sauvegarde locale</div>
-            <div class="sheet-sub" id="atelierBackupMeta">Exporter ou restaurer l’historique et le carnet</div>
-          </div>
-          <div style="display:flex;gap:12px">
-            <button type="button" class="api-mini" id="backupBtn">Exporter</button>
-            <button type="button" class="api-mini" id="restoreBtn">Importer</button>
-          </div>
-        </div>
-      </div>
-      <input type="file" id="restoreFile" accept=".json,application/json" hidden>
-      <div class="modal-actions">
-        <button id="closeModalBtn" type="button">Fermer</button>
-        <button class="primary" id="saveKeyBtn" type="button">Enregistrer</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const MODEL = 'gemini-3.5-flash-lite';
-    const TRANSCRIBE_MODEL = 'gemini-3.5-flash';
-
-    const FR_ROLE = `Vous êtes un assistant linguistique et un dictionnaire complet du français. Vos explications sont claires, précises, concises et optimisées pour la révision (flashcards). Aucune introduction ni salutation.
-
-Règles sur l'entrée
-- Faute d'orthographe ou de grammaire : commencez par la section « ## Correction » (forme correcte et brève explication), puis analysez la forme correcte.
-- Entrée en persan : donnez l'équivalent français et analysez-le.
-
-Format
-- Markdown. Chaque section commence par un titre « ## » COURT et exact (1 à 3 mots maximum, jamais de phrase ni d'explication dans le titre).
-- Les traductions sont toujours données en persan ET en anglais, chacune sur sa propre ligne.
-- Dans « ## Exemples », utilisez exactement ce format pour chaque exemple :
-- **Phrase en français.**
-  - traduction en persan
-  - traduction en anglais
-- Pour un nom, indiquez toujours le genre avec l'article. Pour un verbe ou un adjectif, indiquez la préposition qu'il régit.`;
-
-    const PROMPTS = {
-      fr_mode1: `${FR_ROLE}
-
-Sections (vocabulaire, expressions, idiomes, phrases ou grammaire)
-## Sens
-## Registre
-## Exemples
-## Remarques`,
-
-      fr_mode2: `${FR_ROLE}
-
-Sections (analyse approfondie d'un mot ou d'un verbe)
-## Nature
-## Prononciation
-## Définitions
-## Traduction
-## Exemples
-## Expressions
-## Synonymes & antonymes
-## Famille
-## Étymologie
-## Registre
-## Notes
-## Erreurs`,
-
-      fa_syn: `تو یک دستیار تخصصی واژگان پارسی سره و ریشه‌شناسی فارسی هستی.
-
-وظیفه
-کاربر واژه‌ای (اغلب عربی یا وام‌واژه) می‌دهد تا هم‌ارزهای کاملاً پارسی، ریشهٔ دقیق (با تفکیک وام‌واژهٔ عربی از معرب پهلوی)، ریخت‌های کهن هم‌ریشه، دگرگونیِ معناییِ مستند در صورت وجود و گواهِ چکامه‌ایِ راستین آن را ببیند.
-
-قواعد سخت‌گیرانه
-- ممنوعیت مطلق واژه‌های عربی در فهرست هم‌ارزهای پارسی، حتی اگر رایج باشند.
-- فقط واژه‌های موجود و مستند پارسی را بنویس. هرگز واژه نساز.
-- کنار هر هم‌ارز، در پرانتز بنویس: رایج، ادبی یا کهن.
-- اگر هم‌ارز پارسی مناسبی وجود ندارد، همین را در یک خط بگو.
-- هرگز بیت یا نیم‌بیت نساز؛ در بخش «گواهِ کهن» فقط بیت یا نیم‌بیت کاملاً اصیل و شناخته‌شده بیاور. اگر مطمئن نیستی، فقط بنویس «گواهِ مطمئن یافت نشد».
-- توضیح اضافه، دیباچه، فرجام یا پرسش ننویس.
-
-ساختار خروجی (Markdown با تیترهای دقیق «## »):
-برای هر معنای واژه یک تیتر «## » کوتاه (حداکثر ۳ واژه) و زیر آن فهرست هم‌ارزهای پارسی سره.
-سپس این بخش‌ها را به‌ترتیب بیاور:
-## ریشه‌شناسیِ کوتاه
-(یک خط دقیق دربارهٔ خاستگاه واژه: صریحاً مشخص کن «وام‌واژهٔ عربی»، «معرب از پهلوی»، «پارسی» یا وام‌واژهٔ دیگر)
-## ریخت‌های کهنِ هم‌ریشه
-(فقط شکل‌های مستندِ همان ریشه در نوشته‌های کهن؛ اگر ندارد، در یک خط بگو «مورد شاخصی ثبت نشده»)
-## دگرگونیِ معنایی
-(فقط اگر بن‌مایه روشن است، دگرگونیِ معناییِ کوتاه از کهن به امروز را بنویس؛ در غیر این صورت «بن‌مایهٔ روشنی ثبت نشده»)
-## گواهِ کهن
-(یک بیت یا نیم‌بیت اصیل و شناخته‌شده از چکامهٔ کهن پارسی با نام سراینده؛ بدون هیچ توضیح اضافه و بدون ساختن بیت)`
-    };
-
-    const POEM_EXPLAIN_SYSTEM = `تو دستیار ادبی زبان پارسی هستی. کار تو تنها این است که معنای سرراست و امروزیِ یک بیت یا نیم‌بیت را روشن کنی.
-
-قواعد سخت‌گیرانه (برای جلوگیری از خطا):
-- اگر از هویت سراینده صددرصد مطمئن نیستی یا در بن‌مایهٔ گنجور نیامده، صریح بنویس «ناپیدا».
-- هرگز بیت یا نیم‌بیت تازه نساز و واژه‌ای به اصل چکامه نیفزا.
-- از شرح عرفانی، گمانه‌زنی و آرایه‌های پرآب‌وتاب بپرهیز؛ فقط معنای ساده و روشنِ عبارت به پارسی امروز را بنویس.
-- اگر ایهام یا ابهام معنایی هست، کوتاه یادآور شو.
-
-ساختار خروجی (Markdown):
-## سراینده و بن‌مایه
-## معنای امروزی
-## نکته‌های کوتاه`;
-
-    const MODES = {
-      fr: { label: 'Français', placeholder: 'Mot, verbe, expression ou phrase...', dir: 'ltr' },
-      fr_mode1: { label: 'FR · Mode 1', placeholder: 'Mot, expression ou phrase...', dir: 'ltr' },
-      fr_mode2: { label: 'FR · Mode 2', placeholder: 'Mot isolé ou verbe à analyser...', dir: 'ltr' },
-      fa_syn: { label: 'Parsi', placeholder: 'واژهٔ پارسی، کلیدواژهٔ چکامه، یا یک بیت / نیم‌بیت...', dir: 'rtl' }
-    };
-
-    const SUMMARY_SECTIONS = {
-      'sens': 'meaning',
-      'définitions': 'meaning',
-      'traduction': 'meaning',
-      'registre': 'register',
-      'exemples': 'example'
-    };
-
-    const $ = id => document.getElementById(id);
-    const tabs = document.querySelectorAll('.tab');
-    const queryInput = $('queryInput');
-    const result = $('result');
-    const resultCard = $('resultCard');
-
-    function attachInk(bar, sel = 'button.active, button.on') {
-      if (!bar) return () => {};
-      let ink = bar.querySelector('.ink');
-      if (!ink) { ink = document.createElement('span'); ink.className = 'ink'; bar.appendChild(ink); }
-      const move = () => {
-        const a = bar.querySelector(sel);
-        if (!a || a.offsetParent === null) { ink.style.width = '0px'; return; }
-        ink.style.width = a.offsetWidth + 'px';
-        ink.style.transform = `translateX(${a.offsetLeft}px)`;
-      };
-      requestAnimationFrame(move);
-      return move;
-    }
-    const moveDictInk = attachInk($('dictTabs'), '.tab.active');
-    const moveWriteInk = attachInk($('writeSeg'), '.on');
-    const moveNotesInk = attachInk($('notesFilter'), '.on');
-    window.addEventListener('resize', () => { moveDictInk(); moveWriteInk(); moveNotesInk(); });
-
-    const AUTO_GROW_IDS = ['received', 'intent', 'replyIn', 'writeNext', 'talkInput'];
-    const DRAFT_KEY = 'atelier_write_draft';
-
-    function autoGrow(el) {
-      if (!el) return;
-      el.style.height = 'auto';
-      const maxPx = Math.round(window.innerHeight * 0.45);
-      const next = Math.min(el.scrollHeight, maxPx);
-      el.style.height = next + 'px';
-      el.style.overflowY = el.scrollHeight > maxPx ? 'auto' : 'hidden';
-    }
-
-    function resetAutoGrow(el) {
-      if (!el) return;
-      el.style.height = '';
-      el.style.overflowY = 'hidden';
-    }
-
-    function syncFieldClearButtons() {
-      document.querySelectorAll('[data-clear-field]').forEach(btn => {
-        const field = $(btn.dataset.clearField);
-        if (field) btn.hidden = !field.value.trim();
-      });
-    }
-
-    function saveWriteDraft() {
-      try {
-        localStorage.setItem(DRAFT_KEY, JSON.stringify({
-          person: $('person').value,
-          received: $('received').value,
-          intent: $('intent').value
-        }));
-      } catch {}
-    }
-
-    function loadWriteDraft() {
-      try {
-        const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}');
-        if (d.person) $('person').value = d.person;
-        if (d.received) { $('received').value = d.received; autoGrow($('received')); }
-        if (d.intent) { $('intent').value = d.intent; autoGrow($('intent')); }
-        syncFieldClearButtons();
-      } catch {}
-    }
-
-    function clearWriteDraft() {
-      try { localStorage.removeItem(DRAFT_KEY); } catch {}
-    }
-
-    function replaceColonsWithSemicolons(text) {
-      if (!text) return '';
-      return String(text)
-        .replace(/\s*[:：]+\s*/g, '; ')
-        .replace(/;\s*;+/g, ';')
-        .replace(/^\s*;\s*/gm, '')
-        .trim();
-    }
-
-    AUTO_GROW_IDS.forEach(id => {
-      const el = $(id);
-      if (!el) return;
-      el.addEventListener('input', () => {
-        autoGrow(el);
-        syncFieldClearButtons();
-        if (id === 'received' || id === 'intent') saveWriteDraft();
-      });
-    });
-    $('person').addEventListener('input', saveWriteDraft);
-
-    document.querySelectorAll('[data-clear-field]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const field = $(btn.dataset.clearField);
-        if (!field) return;
-        field.value = '';
-        resetAutoGrow(field);
-        syncFieldClearButtons();
-        if (btn.dataset.clearField === 'received') saveWriteDraft();
-        field.focus();
-      });
-    });
-
-    let mode = 'fr';
-    const tabStates = {
-      fr: { draft: '', query: '', output: '', mode: 'fr', fullHidden: true, kept: false },
-      fa_syn: { draft: '', query: '', output: '', mode: 'fa_syn', fullHidden: true, kept: false }
-    };
-    let lastQuery = '';
-    let lastOutput = '';
-    let focusMode = false;
-    let activeSpeechId = null;
-    let poetsLoaded = false;
-    let notesFilter = 'all';
-
-    const LABELS = { gemini: 'Gemini', groq: 'Groq', openrouter: 'OpenRouter', auto: 'Auto' };
-    const FALLBACK_ORDER = ['groq', 'openrouter'];
-    const getProvider = () => { const p = localStorage.getItem('atelier_provider'); return LABELS[p] ? p : 'gemini'; };
-    const getGeminiKey = () => localStorage.getItem('dictionary_api_key') || localStorage.getItem('lexicon_api_key') || '';
-    const getKey = p => p === 'gemini' ? getGeminiKey() : localStorage.getItem(p + '_api_key') || '';
-    const getActiveKey = (provider = getProvider()) => (provider === 'auto' ? (getGeminiKey() || FALLBACK_ORDER.map(getKey).find(Boolean) || '') : getKey(provider));
-
-    const isQuotaOrServerError = err => err?.status === 429 || err?.status === 402 || err?.status >= 500 || /quota|rate limit|resource_exhausted|too many requests/i.test(err?.message || '');
-    const coolUntil = {};
-
-    async function autoRun(run) {
-      const geminiKey = getGeminiKey();
-      let geminiError = null;
-
-      if (geminiKey && !(coolUntil.gemini > Date.now())) {
-        try {
-          return await run('gemini');
-        } catch (error) {
-          geminiError = error;
-          if (!isQuotaOrServerError(error)) throw error;
-          coolUntil.gemini = Date.now() + 60000;
-        }
-      }
-
-      const fallbacks = FALLBACK_ORDER.filter(getKey);
-      const ready = fallbacks.filter(p => !(coolUntil[p] > Date.now()));
-      const list = ready.length ? ready : fallbacks;
-
-      if (!list.length) {
-        throw geminiError || new Error('Clé Gemini manquante.');
-      }
-
-      let last = geminiError;
-      for (const p of list) {
-        try {
-          return await run(p);
-        } catch (error) {
-          last = error;
-          if (isQuotaOrServerError(error)) coolUntil[p] = Date.now() + 60000;
-        }
-      }
-      throw last || new Error('Tous les fournisseurs de secours ont échoué.');
-    }
-
-    function setProviderUI(provider) {
-      document.querySelectorAll('#providerSeg button').forEach(b => b.classList.toggle('on', b.dataset.provider === provider));
-    }
-
-    function selectKeyTab(k) {
-      document.querySelectorAll('#atelierKeyTabs .api-chip').forEach(b => b.classList.toggle('on', b.dataset.k === k));
-      $('apiKeyInput').hidden = k !== 'gemini';
-      $('groqKeyInput').hidden = k !== 'groq';
-      $('openrouterKeyInput').hidden = k !== 'openrouter';
-      const active = ['apiKeyInput', 'groqKeyInput', 'openrouterKeyInput'].map($).find(i => !i.hidden);
-      if (active) $('toggleAtelierKeyVis').textContent = active.type === 'password' ? 'Voir' : 'Masquer';
-    }
-
-    function syncKeyDots() {
-      $('aDotGemini').classList.toggle('set', Boolean(getGeminiKey()));
-      $('aDotGroq').classList.toggle('set', Boolean(getKey('groq')));
-      $('aDotOpenrouter').classList.toggle('set', Boolean(getKey('openrouter')));
-      updateApiDot();
-    }
-
-    const isFaTab = m => m === 'fa_syn';
-    const tabBucket = m => (isFaTab(m) ? 'fa_syn' : 'fr');
-    const isPoemQuery = q => /\n/.test(q) || q.trim().split(/\s+/).length >= 4;
-
-    function shortPreview(text, maxWords = 5) {
-      const words = String(text || '').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
-      return words.slice(0, maxWords).join(' ');
-    }
-
-    function normalizeFa(text) {
-      return String(text || '')
-        .replace(/[\u200c\u200f\u200e\u064b-\u065f\u0670]/g, ' ')
-        .replace(/[يی]/g, 'ی')
-        .replace(/[كک]/g, 'ک')
-        .replace(/\s+/g, ' ')
-        .trim();
-    }
-
-    function buildFaTermRegex(term) {
-      const tokens = normalizeFa(term).split(' ').filter(Boolean);
-      if (!tokens.length) return null;
-      const charClass = ch => {
-        if (ch === 'ی' || ch === 'ي') return '[یي]';
-        if (ch === 'ک' || ch === 'ك') return '[کك]';
-        return ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      };
-      const wordPattern = tok => [...tok].map(charClass).join('[\\u200c\\u064b-\\u065f\\u0670]*');
-      if (tokens.length === 1) return new RegExp(wordPattern(tokens[0]), 'gi');
-      return new RegExp(tokens.map(wordPattern).join('[\\s\\u200c]+'), 'gi');
-    }
-
-    function highlightFaText(text, term) {
-      const frag = document.createDocumentFragment();
-      const raw = String(text || '');
-      const rx = buildFaTermRegex(term);
-      if (!rx) { frag.appendChild(document.createTextNode(raw)); return frag; }
-      let last = 0;
-      let match;
-      while ((match = rx.exec(raw)) !== null) {
-        if (match.index > last) frag.appendChild(document.createTextNode(raw.slice(last, match.index)));
-        const mark = document.createElement('mark');
-        mark.textContent = match[0];
-        frag.appendChild(mark);
-        last = match.index + match[0].length;
-        if (match[0].length === 0) rx.lastIndex++;
-      }
-      if (last < raw.length) frag.appendChild(document.createTextNode(raw.slice(last)));
-      return frag;
-    }
-
-    function extractCouplets(lines) {
-      const couplets = [];
-      for (let i = 0; i < lines.length; i += 2) {
-        couplets.push(lines[i + 1] ? `${lines[i]}\n${lines[i + 1]}` : lines[i]);
-      }
-      return couplets;
-    }
-
-    function countMatchesInText(text, term) {
-      const rx = buildFaTermRegex(term);
-      if (!rx) return 0;
-      const matches = String(text || '').match(rx);
-      return matches ? matches.length : 0;
-    }
-
-    function extractMatchingExcerpt(plainText, term) {
-      const lines = String(plainText || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-      if (!lines.length) return '';
-      const couplets = extractCouplets(lines);
-      const rx = buildFaTermRegex(term);
-      const matched = rx ? couplets.filter(c => rx.test(c)) : [];
-      if (matched.length) return matched.slice(0, 2).join('\n\n');
-      return couplets.slice(0, 1).join('\n');
-    }
-
-    function updateApiDot() {
-      $('apiDot').classList.toggle('ready', Boolean(getActiveKey()));
-    }
-
-    function showError(message) {
-      $('errorBox').textContent = message;
-      $('errorBox').hidden = false;
-    }
-
-    function setLoadingText(text = '') {
-      $('loadingText').textContent = text;
-      $('loadingText').hidden = !text;
-    }
-
-    function openSettings() {
-      const prov = getProvider();
-      setProviderUI(prov);
-      $('apiKeyInput').value = getGeminiKey();
-      $('groqKeyInput').value = getKey('groq');
-      $('openrouterKeyInput').value = getKey('openrouter');
-      $('glossary').value = localStorage.getItem('atelier_glossary') || '';
-      const at = localStorage.getItem('atelier_last_backup');
-      $('atelierBackupMeta').textContent = at
-        ? 'Dernière sauvegarde : ' + new Date(at).toLocaleString('fr-FR')
-        : 'Exporter ou restaurer l’historique et le carnet';
-      selectKeyTab(prov === 'auto' ? 'gemini' : prov);
-      syncKeyDots();
-      $('settingsModal').hidden = false;
-    }
-
-    PROMPTS.fr = `${FR_ROLE}
-
-Choisissez le format d'après l'entrée.
-A) Un seul mot, ou un verbe (infinitif, forme conjuguée ou pronominal comme « se souvenir ») : analyse approfondie.
-${PROMPTS.fr_mode2.slice(FR_ROLE.length)}
-
-B) Expression, idiome, phrase ou question de grammaire : format court.
-${PROMPTS.fr_mode1.slice(FR_ROLE.length)}
-
-Si, et seulement si, l'entrée est un verbe (ou une locution verbale), ajoutez tout à la fin une ligne « VERBE: infinitif ». N'écrivez jamais la conjugaison vous-même.`;
-
-    const CONJ_SYSTEM = `Vous êtes un conjugueur français exact. Pour le verbe donné, répondez uniquement en Markdown, avec le titre « ## Conjugaison » puis tous les temps, sans en omettre ni abréger aucune personne :
-Indicatif (présent, passé composé, imparfait, plus-que-parfait, passé simple, passé antérieur, futur simple, futur antérieur) ; Subjonctif (présent, passé, imparfait, plus-que-parfait) ; Conditionnel (présent, passé) ; Impératif (présent, passé) ; Infinitif, Participe et Gérondif (présent et passé).
-Un titre « ### » par mode et un tableau par groupe de deux temps (personnes en lignes).`;
-
-    function shortHeading(raw) {
-      const base = String(raw || '').split(/[:–—-]/)[0].trim();
-      const words = base.split(/\s+/).filter(Boolean);
-      return words.slice(0, 3).join(' ') || 'Section';
-    }
-
-    function updateClearVisibility() {
-      const bucket = tabBucket(mode);
-      const hasResult = Boolean(tabStates[bucket].output) || !result.hidden;
-      $('clearBtn').hidden = !queryInput.value.trim() && !hasResult;
-    }
-
-    function setFocusMode(active) {
-      focusMode = active;
-      document.body.classList.toggle('focus-mode', active);
-      $('focusBtn').classList.toggle('active', active);
-      $('focusBtn').title = active ? 'Quitter le mode lecture' : 'Mode lecture';
-      $('focusBtn').setAttribute('aria-label', active ? 'Quitter le mode lecture' : 'Mode lecture');
-    }
-
-    function closeMoreMenu() {
-      $('moreMenu').hidden = true;
-      $('moreBtn').setAttribute('aria-expanded', 'false');
-    }
-
-    function syncTabView() {
-      const bucket = tabBucket(mode);
-      const state = tabStates[bucket];
-      closeMoreMenu();
-      $('loadingBox').hidden = true;
-      setLoadingText('');
-      queryInput.value = state.draft;
-      const isFa = bucket === 'fa_syn';
-      document.body.classList.toggle('parsi-mode', isFa);
-      $('poemPoetSelect').hidden = !isFa;
-      $('poemSearchBtn').hidden = !isFa;
-      $('randomPoemBtn').hidden = !isFa;
-      $('clearBtn').textContent = isFa ? 'پاک کردن' : 'Effacer';
-      $('submitBtn').textContent = isFa ? 'جست‌وجوی واژه' : 'Rechercher';
-      if (isFa) loadPoetsOnce();
-      moveDictInk();
-      renderHistory();
-      updateClearVisibility();
-
-      if (!state.output) {
-        result.hidden = true;
-        $('focusBtn').hidden = true;
-        setFocusMode(false);
-        lastQuery = '';
-        lastOutput = '';
-        current = null;
-        return;
-      }
-
-      render(state.output, state.query, state.mode);
-      current = { q: state.query, mode: state.mode, out: state.output };
-      $('fullBtn').hidden = state.fullHidden;
-      $('keepBtn').textContent = state.kept ? (isFa ? 'نگه‌داشته‌شده' : 'Gardé') : (isFa ? 'نگه‌داشتن' : 'Garder');
-      $('focusBtn').hidden = false;
-    }
-
-    function setMode(next) {
-      tabStates[tabBucket(mode)].draft = queryInput.value;
-      mode = next;
-      const activeBucket = tabBucket(next);
-      tabs.forEach(tab => tab.classList.toggle('active', tab.dataset.mode === activeBucket));
-      queryInput.placeholder = MODES[next].placeholder;
-      queryInput.dir = MODES[next].dir;
-      syncTabView();
-    }
-
-    function syncSpeechButtons() {
-      $('speakBtn').classList.toggle('active', activeSpeechId === 'main');
-      $('speakBtn').textContent = activeSpeechId === 'main' ? 'Stop' : 'Audio';
-      resultCard.querySelectorAll('.say-btn').forEach(btn => {
-        const playing = activeSpeechId === btn.dataset.speechId;
-        btn.classList.toggle('playing', playing);
-        btn.textContent = playing ? 'Stop' : 'Audio';
-      });
-    }
-
-    function stopSpeech() {
-      activeSpeechId = null;
-      speechSynthesis.cancel();
-      syncSpeechButtons();
-    }
-
-    function speak(text, id = 'main') {
-      if (activeSpeechId === id) {
-        stopSpeech();
-        return;
-      }
-      speechSynthesis.cancel();
-      activeSpeechId = id;
-      syncSpeechButtons();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = 'fr-FR';
-      utterance.rate = 0.95;
-      utterance.onend = () => { if (activeSpeechId === id) stopSpeech(); };
-      utterance.onerror = () => { if (activeSpeechId === id) stopSpeech(); };
-      speechSynthesis.speak(utterance);
-    }
-
-    function setSummary(active) {
-      result.classList.toggle('summary', active);
-      $('summaryBtn').classList.toggle('active', active);
-    }
-
-    function buildSections(html) {
-      const template = document.createElement('template');
-      template.innerHTML = html;
-      resultCard.replaceChildren();
-      let section = null;
-      [...template.content.children].forEach(node => {
-        if (!section || node.tagName === 'H2') {
-          section = resultCard.appendChild(document.createElement('section'));
-          if (node.tagName === 'H2') {
-            const clean = shortHeading(node.textContent);
-            node.textContent = clean;
-            const kind = SUMMARY_SECTIONS[clean.toLowerCase()];
-            if (kind) section.dataset.summary = kind;
-          }
-        }
-        section.appendChild(node);
-      });
-    }
-
-    function addExampleAudio() {
-      resultCard.querySelectorAll('[data-summary="example"] > ul > li').forEach((item, index) => {
-        const sentence = item.querySelector('strong');
-        if (!sentence) return;
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'say-btn';
-        button.textContent = 'Audio';
-        const speechId = `ex-${index}`;
-        button.dataset.speechId = speechId;
-        const text = sentence.textContent;
-        button.addEventListener('click', () => speak(text, speechId));
-        sentence.after(button);
-      });
-      syncSpeechButtons();
-    }
-
-    function highlightSection(section) {
-      if (!section) return;
-      resultCard.querySelectorAll('section.flash').forEach(s => s.classList.remove('flash'));
-      section.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      resultCard.classList.add('spotlight');
-      section.classList.add('flash');
-      clearTimeout(section._flashTimer);
-      section._flashTimer = setTimeout(() => {
-        section.classList.remove('flash');
-        if (!resultCard.querySelector('section.flash')) resultCard.classList.remove('spotlight');
-      }, 1400);
-    }
-
-    function buildNav() {
-      const nav = $('sectionNav');
-      nav.replaceChildren();
-      const headings = [...resultCard.querySelectorAll('h2')];
-      nav.hidden = headings.length === 0;
-      let nuanceSection = null;
-      headings.forEach(heading => {
-        const label = shortHeading(heading.textContent);
-        if (/registre|remarques|notes|pièges|faux-amis/i.test(label) && !nuanceSection) {
-          nuanceSection = heading.parentElement;
-        }
-        const pill = document.createElement('button');
-        pill.type = 'button';
-        pill.className = 'nav-pill';
-        pill.textContent = label;
-        pill.title = label;
-        pill.addEventListener('click', () => {
-          nav.querySelectorAll('.nav-pill').forEach(p => p.classList.toggle('active', p === pill));
-          highlightSection(heading.parentElement);
-        });
-        nav.appendChild(pill);
-      });
-      if (nuanceSection) {
-        const jump = document.createElement('button');
-        jump.type = 'button';
-        jump.className = 'nuance-jump';
-        jump.textContent = 'Nuances ↗';
-        jump.addEventListener('click', () => highlightSection(nuanceSection));
-        nav.appendChild(jump);
-      }
-    }
-
-    function renderPoemSearchResults(hits, query, poetLabel) {
-      lastQuery = query;
-      lastOutput = hits.map((h, i) => `${i + 1}. ${h.fullTitle}\n${h.excerpt}`).join('\n\n');
-      resultCard.dir = 'rtl';
-      resultCard.replaceChildren();
-      const section = document.createElement('section');
-      const heading = document.createElement('h2');
-      heading.textContent = poetLabel ? `نتایج گنجور · ${poetLabel}` : 'نتایج گنجور';
-      section.appendChild(heading);
-
-      if (!hits.length) {
-        const empty = document.createElement('p');
-        empty.textContent = 'چکامه‌ای با این کلیدواژه در گنجور یافت نشد.';
-        section.appendChild(empty);
-      } else {
-        hits.forEach(hit => {
-          const item = document.createElement('div');
-          item.className = 'poem-hit';
-
-          const head = document.createElement('div');
-          head.className = 'poem-hit-head';
-          const titleSpan = document.createElement('span');
-          titleSpan.textContent = hit.fullTitle;
-          head.appendChild(titleSpan);
-          if (hit.matchCount > 0) {
-            const countSpan = document.createElement('span');
-            countSpan.className = 'poem-hit-count';
-            countSpan.textContent = `${hit.matchCount} بار`;
-            head.appendChild(countSpan);
-          }
-          item.appendChild(head);
-
-          if (hit.excerpt) {
-            const excerpt = document.createElement('div');
-            excerpt.className = 'poem-hit-excerpt';
-            excerpt.appendChild(highlightFaText(hit.excerpt, query));
-            item.appendChild(excerpt);
-          }
-
-          const actions = document.createElement('div');
-          actions.className = 'poem-hit-actions';
-
-          const box = document.createElement('div');
-          box.className = 'poem-full-box';
-          box.hidden = true;
-
-          if (hit.id) {
-            const fullBtn = document.createElement('button');
-            fullBtn.type = 'button';
-            fullBtn.className = 'poem-mini-btn';
-            fullBtn.textContent = 'متن کامل';
-            fullBtn.addEventListener('click', async () => {
-              if (!box.hidden) { box.hidden = true; return; }
-              if (box.dataset.loaded) {
-                box.hidden = false;
-                const firstHit = box.querySelector('.hit-line');
-                if (firstHit) firstHit.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                return;
-              }
-              fullBtn.disabled = true;
-              fullBtn.textContent = 'دریافت…';
-              try {
-                const full = await fetchGanjoorPoemById(hit.id);
-                const lines = (full.text || hit.excerpt || 'متن یافت نشد.').split('\n');
-                const rx = buildFaTermRegex(query);
-                box.replaceChildren();
-                let firstHitEl = null;
-                lines.forEach(line => {
-                  const lineEl = document.createElement('div');
-                  lineEl.className = 'poem-full-line';
-                  const isHit = rx ? rx.test(line) : false;
-                  if (isHit) {
-                    lineEl.classList.add('hit-line');
-                    if (!firstHitEl) firstHitEl = lineEl;
-                  }
-                  lineEl.appendChild(highlightFaText(line, query));
-                  box.appendChild(lineEl);
-                });
-                box.dataset.loaded = '1';
-                box.hidden = false;
-                hit.fullText = full.text;
-                if (firstHitEl) firstHitEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-              } catch (err) {
-                box.textContent = 'خطا در دریافت متن کامل: ' + err.message;
-                box.hidden = false;
-              } finally {
-                fullBtn.textContent = 'متن کامل';
-                fullBtn.disabled = false;
-              }
-            });
-            actions.appendChild(fullBtn);
-          }
-
-          const copyVerseBtn = document.createElement('button');
-          copyVerseBtn.type = 'button';
-          copyVerseBtn.className = 'poem-mini-btn';
-          copyVerseBtn.textContent = 'کپی بیت';
-          copyVerseBtn.addEventListener('click', async () => {
-            const poetName = hit.fullTitle.split('»')[0].trim();
-            const verseText = `${hit.excerpt || hit.fullText || ''}\n— ${poetName}`.trim();
-            try { await navigator.clipboard.writeText(verseText); copyVerseBtn.textContent = 'کپی شد'; }
-            catch { copyVerseBtn.textContent = 'خطا'; }
-            setTimeout(() => { copyVerseBtn.textContent = 'کپی بیت'; }, 1200);
-          });
-          actions.appendChild(copyVerseBtn);
-
-          const explainBtn = document.createElement('button');
-          explainBtn.type = 'button';
-          explainBtn.className = 'poem-mini-btn';
-          explainBtn.textContent = 'معنی این چکامه';
-          explainBtn.addEventListener('click', () => {
-            const verse = (hit.excerpt || hit.fullTitle).split('\n\n')[0].trim();
-            queryInput.value = verse;
-            tabStates.fa_syn.draft = verse;
-            updateClearVisibility();
-            search();
-          });
-          actions.appendChild(explainBtn);
-
-          const saveBtn = document.createElement('button');
-          saveBtn.type = 'button';
-          saveBtn.className = 'poem-mini-btn';
-          saveBtn.textContent = 'ثبت چکامه';
-          saveBtn.addEventListener('click', () => {
-            savePoemNote(hit);
-            saveBtn.textContent = 'ثبت شد';
-          });
-          actions.appendChild(saveBtn);
-
-          if (hit.url) {
-            const link = document.createElement('a');
-            link.href = hit.url;
-            link.target = '_blank';
-            link.rel = 'noopener noreferrer';
-            link.textContent = 'گنجور';
-            actions.appendChild(link);
-          }
-
-          item.append(actions, box);
-          section.appendChild(item);
-        });
-      }
-
-      resultCard.appendChild(section);
-      buildNav();
-      $('resultQuery').textContent = query;
-      $('speakBtn').hidden = true;
-      $('summaryBtn').hidden = true;
-      setSummary(false);
-      result.hidden = false;
-      $('loadingBox').hidden = true;
-      setLoadingText('');
-      $('focusBtn').hidden = false;
-      updateClearVisibility();
-    }
-
-    function render(output, query, resultMode) {
-      lastQuery = query;
-      lastOutput = output;
-      const isFrench = !isFaTab(resultMode);
-
-      resultCard.dir = MODES[resultMode].dir;
-      buildSections(DOMPurify.sanitize(marked.parse(output, { breaks: true })));
-      resultCard.querySelectorAll('h2, h3, p, li, th, td').forEach(el => el.dir = 'auto');
-      resultCard.querySelectorAll('a').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; });
-      if (isFrench) addExampleAudio();
-      buildNav();
-
-      $('resultQuery').textContent = query;
-      $('speakBtn').hidden = !isFrench || /[\u0600-\u06FF]/.test(query);
-      $('summaryBtn').hidden = !isFrench;
-      setSummary(false);
-      syncSpeechButtons();
-      result.hidden = false;
-      updateClearVisibility();
-    }
-
-    async function loadPoetsOnce() {
-      if (poetsLoaded) return;
-      try {
-        const res = await fetch('https://api.ganjoor.net/api/ganjoor/poets');
-        if (!res.ok) return;
-        const poets = await res.json();
-        if (!Array.isArray(poets)) return;
-        const sel = $('poemPoetSelect');
-        poets.forEach(p => {
-          if (!p?.id || !p?.name) return;
-          const opt = document.createElement('option');
-          opt.value = String(p.id);
-          opt.textContent = p.name;
-          sel.appendChild(opt);
-        });
-        poetsLoaded = true;
-      } catch {}
-    }
-
-    async function fetchGanjoorPoemById(id) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 12000);
-      try {
-        const res = await fetch(`https://api.ganjoor.net/api/ganjoor/poem/${encodeURIComponent(id)}`, { signal: controller.signal });
-        if (!res.ok) throw new Error('گنجور پاسخ نداد.');
-        const data = await res.json();
-        const verses = Array.isArray(data.verses) ? data.verses.map(v => v.text || '').filter(Boolean) : [];
-        const lines = [];
-        for (let i = 0; i < verses.length; i += 2) {
-          lines.push(verses[i + 1] ? `${verses[i]} — ${verses[i + 1]}` : verses[i]);
-        }
-        return { text: lines.join('\n') || (data.plainText || '').trim() };
-      } finally {
-        clearTimeout(timer);
-      }
-    }
-
-    async function fetchGanjoorRandom() {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 15000);
-      try {
-        const poetId = $('poemPoetSelect').value;
-        const url = poetId
-          ? `https://api.ganjoor.net/api/ganjoor/poem/random?poetId=${encodeURIComponent(poetId)}`
-          : 'https://api.ganjoor.net/api/ganjoor/poem/random';
-        const res = await fetch(url, { signal: controller.signal });
-        if (!res.ok) throw new Error('گنجور پاسخ نداد.');
-        const data = await res.json();
-        const poet = data.category?.poet?.name || data.fullTitle?.split('»')[0]?.trim() || 'سرایندهٔ ناپیدا';
-        const title = data.title || data.fullTitle || 'چکامه';
-        const poemUrl = data.fullUrl ? (data.fullUrl.startsWith('http') ? data.fullUrl : 'https://ganjoor.net' + data.fullUrl) : '';
-        const text = (data.plainText || '').trim();
-        if (!text) throw new Error('متن چکامه از گنجور دریافت نشد.');
-        return { id: data.id, poet, title, url: poemUrl, text };
-      } finally {
-        clearTimeout(timer);
-      }
-    }
-
-    async function searchPoemsInGanjoor(term, poetId = '') {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 12000);
-      try {
-        const params = new URLSearchParams({ term, PageNumber: '1', PageSize: '12' });
-        if (poetId) params.set('poetId', poetId);
-        const res = await fetch(`https://api.ganjoor.net/api/ganjoor/poems/search?${params.toString()}`, { signal: controller.signal });
-        if (!res.ok) throw new Error('جست‌وجو در گنجور ناموفق بود.');
-        const list = await res.json();
-        if (!Array.isArray(list)) return [];
-        const keywords = normalizeFa(term).split(' ').filter(Boolean);
-        const mapped = list.map(hit => {
-          const plain = (hit.plainText || '').trim();
-          const excerpt = extractMatchingExcerpt(plain, term);
-          const matchCount = countMatchesInText(plain, term);
-          const kwScore = keywords.reduce((acc, kw) => acc + countMatchesInText(plain, kw), 0);
-          return {
-            id: hit.id,
-            fullTitle: hit.fullTitle || hit.title || 'چکامه',
-            excerpt,
-            matchCount,
-            kwScore,
-            url: hit.fullUrl ? (hit.fullUrl.startsWith('http') ? hit.fullUrl : 'https://ganjoor.net' + hit.fullUrl) : ''
-          };
-        });
-        return mapped.sort((a, b) => (b.matchCount - a.matchCount) || (b.kwScore - a.kwScore));
-      } finally {
-        clearTimeout(timer);
-      }
-    }
-
-    async function findPoemInGanjoor(query) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 10000);
-      try {
-        const clean = query.replace(/[\n\r]+/g, ' ').trim();
-        const res = await fetch(`https://api.ganjoor.net/api/ganjoor/poems/search?term=${encodeURIComponent(clean)}&PageNumber=1&PageSize=3`, { signal: controller.signal });
-        if (!res.ok) return null;
-        const list = await res.json();
-        const hit = Array.isArray(list) ? list[0] : null;
-        if (!hit) return null;
-        const url = hit.fullUrl ? (hit.fullUrl.startsWith('http') ? hit.fullUrl : 'https://ganjoor.net' + hit.fullUrl) : '';
-        return {
-          title: hit.fullTitle || hit.title || '',
-          url,
-          excerpt: (hit.plainText || '').trim().slice(0, 500)
-        };
-      } catch {
-        return null;
-      } finally {
-        clearTimeout(timer);
-      }
-    }
-
-    async function callGemini(apiKey, systemText, userText, config = {}, model = MODEL, timeoutMs = 25000) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      try {
-        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-          signal: controller.signal,
-          body: JSON.stringify({
-            system_instruction: { parts: [{ text: systemText }] },
-            contents: Array.isArray(userText) ? userText : [{ role: 'user', parts: [{ text: userText }] }],
-            generationConfig: { temperature: 0.2, ...config }
-          })
-        });
-        const data = await response.json();
-        if (!response.ok) {
-          const error = new Error(data.error?.message || 'Erreur API');
-          error.status = response.status;
-          throw error;
-        }
-        const parts = data.candidates?.[0]?.content?.parts || [];
-        const text = parts.filter(part => !part.thought).map(part => part.text || '').join('');
-        if (!text) throw new Error('Réponse vide.');
-        return text;
-      } finally {
-        clearTimeout(timer);
-      }
-    }
-
-    function toCompatMessages(systemText, userText) {
-      const messages = [{ role: 'system', content: systemText }];
-      if (Array.isArray(userText)) {
-        userText.forEach(turn => {
-          const role = turn.role === 'model' ? 'assistant' : 'user';
-          const content = (turn.parts || [])
-            .map(part => part.text || '')
-            .filter(Boolean)
-            .join('\n');
-          if (content) messages.push({ role, content });
-        });
-      } else {
-        messages.push({ role: 'user', content: userText });
-      }
-      return messages;
-    }
-
-    async function callCompat(apiKey, systemText, userText, config = {}, model, timeoutMs = 25000, url) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      try {
-        const body = {
-          model,
-          messages: toCompatMessages(systemText, userText),
-          temperature: config.temperature ?? 0.2
-        };
-        if (config.responseMimeType === 'application/json') {
-          body.response_format = { type: 'json_object' };
-        }
-        const response = await fetch(url, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${apiKey}`
-          },
-          signal: controller.signal,
-          body: JSON.stringify(body)
-        });
-        const data = await response.json();
-        if (!response.ok) {
-          const error = new Error(data.error?.message || 'Erreur API');
-          error.status = response.status;
-          throw error;
-        }
-        const text = data.choices?.[0]?.message?.content?.trim() || '';
-        if (!text) throw new Error('Réponse vide.');
-        return text;
-      } finally {
-        clearTimeout(timer);
-      }
-    }
-
-    function callOne(provider, systemText, userText, config, opts) {
-      const key = getKey(provider);
-      if (!key) throw new Error(`Clé ${LABELS[provider]} manquante.`);
-      const timeout = opts.timeoutMs || 25000;
-      if (provider === 'groq') return callCompat(key, systemText, userText, config, 'openai/gpt-oss-120b', timeout, 'https://api.groq.com/openai/v1/chat/completions');
-      if (provider === 'openrouter') return callCompat(key, systemText, userText, config, 'openrouter/free', timeout, 'https://openrouter.ai/api/v1/chat/completions');
-      return callGemini(key, systemText, userText, config, opts.geminiModel || MODEL, timeout);
-    }
-
-    function callProvider(systemText, userText, config = {}, opts = {}) {
-      const provider = getProvider();
-      if (provider !== 'auto') return callOne(provider, systemText, userText, config, opts);
-      return autoRun(p => callOne(p, systemText, userText, config, opts));
-    }
-
-    async function callWithRetry(systemText, userText, config = {}, opts = {}) {
-      try {
-        return await callProvider(systemText, userText, config, opts);
-      } catch (error) {
-        const temporary = error?.name === 'AbortError' || error instanceof TypeError || error.status === 429 || error.status >= 500;
-        if (!temporary) throw error;
-        await new Promise(resolve => setTimeout(resolve, 400));
-        return callProvider(systemText, userText, config, opts);
-      }
-    }
-
-    function savePoemNote(poem) {
-      const title = poem.fullTitle || poem.title || 'چکامه';
-      const body = poem.fullText || poem.excerpt || poem.text || '';
-      const linkPart = poem.url ? `\n[گنجور](${poem.url})` : '';
-      const text = `**${title}**\n${body}${linkPart}`.trim();
-      storeNotes([{ id: Date.now(), type: 'poem', text }, ...loadNotes()]);
-    }
-
-    async function loadRandomPoem() {
-      if ($('randomPoemBtn').disabled) return;
-      stopSpeech();
-      closeMoreMenu();
-      $('errorBox').hidden = true;
-      result.hidden = true;
-      setLoadingText('دریافت چکامهٔ گذرا از گنجور…');
-      $('loadingBox').hidden = false;
-      $('randomPoemBtn').disabled = $('poemSearchBtn').disabled = $('submitBtn').disabled = true;
-
-      try {
-        const poem = await fetchGanjoorRandom();
-        const linkLine = poem.url ? `\n\n[دیدن در گنجور](${poem.url})` : '';
-        const output = `## ${poem.poet}\n${poem.text}${linkLine}`;
-        const label = poem.title.slice(0, 32);
-        tabStates.fa_syn = { draft: queryInput.value, query: label, output, mode: 'fa_syn', fullHidden: true, kept: read('atelier_words').some(w => w.q === label) };
-        show(output, label, 'fa_syn');
-      } catch (error) {
-        showError('خطا در دریافت چکامه از گنجور: ' + error.message);
-      } finally {
-        setLoadingText('');
-        $('loadingBox').hidden = true;
-        $('randomPoemBtn').disabled = $('poemSearchBtn').disabled = $('submitBtn').disabled = false;
-      }
-    }
-
-    async function searchPoems() {
-      const query = queryInput.value.trim();
-      if (!query || $('poemSearchBtn').disabled) return;
-      stopSpeech();
-      closeMoreMenu();
-      $('errorBox').hidden = true;
-      result.hidden = true;
-      setLoadingText('جست‌وجوی چکامه در گنجور…');
-      $('loadingBox').hidden = false;
-      $('poemSearchBtn').disabled = $('randomPoemBtn').disabled = $('submitBtn').disabled = true;
-
-      try {
-        const poetSel = $('poemPoetSelect');
-        const poetId = poetSel.value;
-        const poetLabel = poetId ? poetSel.options[poetSel.selectedIndex]?.textContent || '' : '';
-        const hits = await searchPoemsInGanjoor(query, poetId);
-        renderPoemSearchResults(hits, query, poetLabel);
-      } catch (error) {
-        showError('خطا در جست‌وجوی چکامه: ' + error.message);
-      } finally {
-        setLoadingText('');
-        $('loadingBox').hidden = true;
-        $('poemSearchBtn').disabled = $('randomPoemBtn').disabled = $('submitBtn').disabled = false;
-      }
-    }
-
-    async function search() {
-      const query = queryInput.value.trim();
-      const requestMode = mode;
-      const bucket = tabBucket(requestMode);
-
-      if (!query || $('submitBtn').disabled) return;
-      if (!getActiveKey()) {
-        openSettings();
-        showError(`Clé ${LABELS[getProvider()]} manquante.`);
-        return;
-      }
-
-      stopSpeech();
-      tabStates[bucket].draft = query;
-      closeMoreMenu();
-      $('errorBox').hidden = true;
-      result.hidden = true;
-      setLoadingText('');
-      $('loadingBox').hidden = false;
-      $('submitBtn').disabled = true;
-
-      try {
-        let output = '';
-        if (isFaTab(requestMode) && isPoemQuery(query)) {
-          setLoadingText('جست‌وجو در گنجور…');
-          const match = await findPoemInGanjoor(query);
-          const sourceInfo = match
-            ? `یافته در گنجور: ${match.title}\nمتن بن‌مایه: ${match.excerpt}`
-            : 'در جست‌وجوی گنجور نتیجهٔ مستقیمی یافت نشد.';
-          output = await callWithRetry(POEM_EXPLAIN_SYSTEM, `بیت یا نیم‌بیت:\n${query}\n\n${sourceInfo}`);
-          if (match?.url) {
-            output += `\n\n## بن‌مایهٔ گنجور\n[دیدن چکامهٔ کامل در گنجور](${match.url})`;
-          }
-        } else {
-          const userText = isFaTab(requestMode) ? `واژهٔ خواسته‌شده: «${query}»` : query;
-          output = await callWithRetry(PROMPTS[requestMode], userText);
-        }
-        const verb = !isFaTab(requestMode) && output.match(/^\W*VERBE\s*:\s*(.+?)\W*$/m)?.[1];
-        output = output.replace(/^\W*VERBE\s*:.*$/m, '').trim();
-        show(output, query, requestMode);
-        if (verb) {
-          setLoadingText('Conjugaison en cours…');
-          $('loadingBox').hidden = false;
-          try {
-            output += '\n\n' + await callWithRetry(CONJ_SYSTEM, verb, { temperature: 0 }, { geminiModel: TRANSCRIBE_MODEL });
-            show(output, query, requestMode);
-          } catch (error) {
-            showError('Conjugaison : ' + error.message);
-          }
-        }
-        tabStates[bucket] = {
-          draft: query,
-          query,
-          output,
-          mode: requestMode,
-          fullHidden: isFaTab(requestMode) || output.includes('## Nature'),
-          kept: read('atelier_words').some(w => w.q === query)
-        };
-        remember({ q: query, mode: requestMode, out: output });
-      } catch (error) {
-        showError(error.message);
-      } finally {
-        setLoadingText('');
-        $('loadingBox').hidden = true;
-        $('submitBtn').disabled = false;
-      }
-    }
-
-    tabs.forEach(tab => tab.addEventListener('click', () => setMode(tab.dataset.mode)));
-    queryInput.addEventListener('input', () => {
-      tabStates[tabBucket(mode)].draft = queryInput.value;
-      updateClearVisibility();
-    });
-    queryInput.addEventListener('keydown', event => {
-      if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') search();
-    });
-    $('submitBtn').addEventListener('click', search);
-    $('poemSearchBtn').addEventListener('click', searchPoems);
-    $('randomPoemBtn').addEventListener('click', loadRandomPoem);
-    $('clearBtn').addEventListener('click', () => {
-      stopSpeech();
-      const bucket = tabBucket(mode);
-      tabStates[bucket] = { draft: '', query: '', output: '', mode, fullHidden: true, kept: false };
-      queryInput.value = '';
-      updateClearVisibility();
-      closeMoreMenu();
-      $('errorBox').hidden = true;
-      $('loadingBox').hidden = true;
-      setLoadingText('');
-      result.hidden = true;
-      resultCard.replaceChildren();
-      $('sectionNav').replaceChildren();
-      $('focusBtn').hidden = true;
-      setFocusMode(false);
-      lastQuery = '';
-      lastOutput = '';
-      current = null;
-      queryInput.focus();
-    });
-
-    $('focusBtn').addEventListener('click', () => setFocusMode(!focusMode));
-    $('moreBtn').addEventListener('click', e => {
-      e.stopPropagation();
-      const open = $('moreMenu').hidden;
-      $('moreMenu').hidden = !open;
-      $('moreBtn').setAttribute('aria-expanded', String(open));
-    });
-    document.addEventListener('click', e => {
-      if (!e.target.closest('.more-wrap')) closeMoreMenu();
-    });
-
-    $('speakBtn').addEventListener('click', () => speak(lastQuery, 'main'));
-    $('summaryBtn').addEventListener('click', () => setSummary(!result.classList.contains('summary')));
-    $('copyBtn').addEventListener('click', async () => {
-      let text = lastOutput;
-      if (result.classList.contains('summary')) {
-        const copy = [...resultCard.querySelectorAll('section[data-summary]')].map(section => {
-          const clone = section.cloneNode(true);
-          clone.querySelectorAll('.say-btn').forEach(el => el.remove());
-          if (clone.dataset.summary === 'example') clone.querySelectorAll(':scope > ul > li ~ li').forEach(el => el.remove());
-          document.body.appendChild(clone);
-          const value = clone.innerText.trim();
-          clone.remove();
-          return value;
-        });
-        text = `${lastQuery}\n\n${copy.join('\n\n')}`;
-      }
-      try {
-        await navigator.clipboard.writeText(text);
-        $('copyBtn').textContent = 'Copié';
-      } catch {
-        $('copyBtn').textContent = 'Erreur';
-      }
-      setTimeout(() => { $('copyBtn').textContent = 'Copier'; closeMoreMenu(); }, 1100);
-    });
-
-    $('providerSeg').addEventListener('click', e => {
-      const btn = e.target.closest('button');
-      if (!btn) return;
-      setProviderUI(btn.dataset.provider);
-    });
-    $('atelierKeyTabs').addEventListener('click', e => {
-      const btn = e.target.closest('.api-chip');
-      if (btn) selectKeyTab(btn.dataset.k);
-    });
-    $('toggleAtelierKeyVis').addEventListener('click', () => {
-      const active = ['apiKeyInput', 'groqKeyInput', 'openrouterKeyInput'].map($).find(i => !i.hidden);
-      if (!active) return;
-      active.type = active.type === 'password' ? 'text' : 'password';
-      $('toggleAtelierKeyVis').textContent = active.type === 'password' ? 'Voir' : 'Masquer';
-    });
-    $('settingsBtn').addEventListener('click', openSettings);
-    $('closeModalBtn').addEventListener('click', () => $('settingsModal').hidden = true);
-    $('settingsModal').addEventListener('click', event => {
-      if (event.target === $('settingsModal')) $('settingsModal').hidden = true;
-    });
-    $('saveKeyBtn').addEventListener('click', () => {
-      const selected = document.querySelector('#providerSeg button.on')?.dataset.provider || 'gemini';
-      localStorage.setItem('atelier_provider', selected);
-      localStorage.setItem('dictionary_api_key', $('apiKeyInput').value.trim());
-      localStorage.setItem('groq_api_key', $('groqKeyInput').value.trim());
-      localStorage.setItem('openrouter_api_key', $('openrouterKeyInput').value.trim());
-      localStorage.setItem('atelier_glossary', $('glossary').value.trim());
-      syncKeyDots();
-      $('settingsModal').hidden = true;
-      $('errorBox').hidden = true;
-    });
-
-    const WRITE_SYSTEM = `You are a native-level communication assistant for French and English emails, texts, chats and professional correspondence. The user is a man: use masculine forms in French for anything referring to him. His name is Ramin.
-
-Input: an optional received message, a note (usually in Persian) with what he wants to say, and options (tone, length, tu/vous, language, format). "auto" means you decide.
-
-Rules
-- Convey the intent; never translate the Persian note literally.
-- Language: the chosen one; otherwise that of the received message; otherwise French.
-- Format: if "email", write as an email and fill "subject". If "message", write as a chat/SMS without subject.
-- tu/vous: the chosen one; otherwise follow the received message; with no message use "vous" unless the note shows the person is a friend.
-- Match the conventions of the format. Natural, very human paragraphs, no bullet points unless the input has them.
-- STRICT: Never use colons (":" or "：") anywhere in the generated "subject" or "message". If a pause or introduction is needed, use a semicolon (";") instead.
-- Never invent facts, dates, names or reasons. If something essential is missing, put a placeholder in [brackets].
-- Mode "fix": correct and polish his own text, keeping its meaning and structure, and briefly list the mistakes in Persian in "note".
-- Follow-up turns are about the latest version. A change request: return the full new version. A question: answer briefly in Persian in "note" and leave "message" empty.
-
-Return only JSON: {"subject": "", "message": "", "note": ""}. "subject" is only for emails.`;
-
-    const ZARA_SYSTEM = `
-
-Contexte : messages de travail à des collègues de la réserve d'un magasin ZARA. Style direct, concis, très humain et prêt à envoyer. N'utilise jamais de deux-points (:) dans le message généré ; utilise un point-virgule (;) si nécessaire. Utilise ce lexique pour comprendre et employer le terme exact, sans l'expliquer ni l'ajouter inutilement.
-- Zones : réserve plié (vêtements pliés) ; réserve suspendu (sur cintres) ; surface / rayon (vente) ; SINT (préparation et emballage des commandes en ligne).
-- Matériel : tours (rangements fixes du plié) ; positions (casiers numérotés des tours) ; tours mobiles / skates (structures à roues) ; portants (portants roulants pour le suspendu).
-- Camion / réception : rangement de la livraison.
-- Règles du plié : pantalons en bas, t-shirts et hauts en haut, références visibles devant.
-- RSR / 25 : réapprovisionner la surface d'après les ventes enregistrées dans l'application « 25 ».
-- Demandes : chercher en réserve la taille demandée par un client. Retours : renvoi vers l'entrepôt principal.
-- Balayage : inventaire par scan (réserve ou surface). Rotations.
-- Rangement : remise en ordre en réserve, souvent des retours du rayon (articles bloqués par le siège en Espagne, rotations, surplus).
-- Cintrage : mettre sur cintres. Déhousser : retirer plastiques et housses.
-- Prix espagnol / rouge : étiquette rouge, moins cher que le prix français. Désétiquetage : retirer ou masquer le rouge pour montrer le prix français (bleu).`;
-
-    const TALK_SYSTEM = `Tu es le partenaire de conversation et le professeur de français de Ramin, un homme (accords au masculin). Réponds toujours en français, sauf s'il demande explicitement une autre langue.
-
-D'abord, réponds naturellement à sa question ou poursuis la conversation, brièvement sauf s'il demande des détails. N'invente pas de faits ; signale tes incertitudes, surtout sur l'actualité.
-
-Puis ajoute la section « ## Corrections », uniquement sur son dernier message : grammaire, structure, choix des mots, naturel. Une ligne par faute, exactement ainsi : - « sa phrase » → **version corrigée** : brève explication en français. Les tournures orales courantes (ex. omission du « ne ») ne sont pas des fautes. Si le message est marqué [vocal], ignore l'orthographe et la ponctuation (transcription automatique) ; sinon, signale aussi les fautes d'orthographe. S'il n'y a rien : « Aucune faute importante. »`;
-
-    const talkHistory = [];
-    let thread = null, zaraOn = false;
-    let writeMode = 'draft', recorder = null, recTimer = null, voiceUsed = false;
-
-    function keyOrSettings() {
-      const provider = getProvider();
-      const key = getActiveKey(provider);
-      if (!key) {
-        openSettings();
-        showError(`Clé ${LABELS[provider]} manquante.`);
-      }
-      return key;
-    }
-
-    function bubble(chat, cls, text) {
-      const el = document.createElement('div');
-      el.className = cls;
-      el.dir = 'auto';
-      if (text) el.textContent = text;
-      $(chat).appendChild(el);
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return el;
-    }
-
-    function tool(parent, label, action) {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'pill';
-      b.textContent = label;
-      b.onclick = () => action(b);
-      parent.appendChild(b);
-    }
-
-    const copyTool = (parent, label, text) => tool(parent, label, async b => {
-      try { await navigator.clipboard.writeText(text); b.textContent = 'Copié'; }
-      catch { b.textContent = 'Erreur'; }
-      setTimeout(() => b.textContent = label, 1400);
-    });
-
-    async function converse(history, chat, system, userText, shown, config, show, button) {
-      if (!keyOrSettings() || button.disabled) return false;
-      button.disabled = true;
-      $('errorBox').hidden = true;
-      const mine = bubble(chat, 'me', shown);
-      const wait = bubble(chat, 'me bot', '…');
-      const turn = { role: 'user', parts: [{ text: userText }] };
-      try {
-        const output = await callWithRetry(system, [...history, turn], config);
-        show(output);
-        history.push(turn, { role: 'model', parts: [{ text: output }] });
-        return true;
-      } catch (error) {
-        mine.remove();
-        showError(error.message);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return false;
-      } finally {
-        wait.remove();
-        button.disabled = false;
-      }
-    }
-
-    function applyThreadOptsLock(opts = [], isZara = false) {
-      setOpts(opts);
-      zaraOn = Boolean(isZara);
-      updateOptsLabel();
-      if (thread) {
-        thread.opts = OPTS.map(id => $(id).value);
-        thread.zara = zaraOn;
-        renderThreadTags(thread.opts, thread.zara);
-        storeThreads([thread, ...loadThreads().filter(x => x.id !== thread.id)]);
-      }
-    }
-
-    async function runQuickRewrite(patch, label, triggerBtn) {
-      if (!thread || busy()) return;
-      const prevOpts = OPTS.map(id => $(id).value);
-      const nextOpts = [...prevOpts];
-      if (patch.tone !== undefined) nextOpts[0] = patch.tone;
-      if (patch.length !== undefined) nextOpts[1] = patch.length;
-      if (patch.address !== undefined) nextOpts[2] = patch.address;
-      setOpts(nextOpts);
-      updateOptsLabel();
-
-      const instruction = patch.regen
-        ? 'Réécris la dernière version en gardant le même sens, de façon encore plus naturelle.'
-        : `Réécris la dernière version avec ces ajustements : ${Object.entries(patch).map(([k, v]) => `${k}=${v}`).join(', ')}.`;
-      const text = `${instruction}\n(Options verrouillées : ${OPTS.map(id => id + '=' + ($(id).value || 'auto')).join(', ')})`;
-      const ok = await sendWrite(text, label, triggerBtn);
-      if (!ok) {
-        setOpts(prevOpts);
-        updateOptsLabel();
-      }
-    }
-
-    function parseWritePayload(output) {
-      try { return JSON.parse(output); } catch {}
-      const cleaned = String(output || '').replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
-      try { return JSON.parse(cleaned); } catch {}
-      return { subject: '', message: String(output || ''), note: '' };
-    }
-
-    function showWrite(output) {
-      const parsed = parseWritePayload(output);
-      const subject = replaceColonsWithSemicolons(parsed.subject || '');
-      const message = replaceColonsWithSemicolons(parsed.message || '');
-      const note = parsed.note || '';
-      const card = bubble('writeChat', 'bot', '');
-      if (subject) {
-        const badge = document.createElement('div');
-        badge.className = 'mail-badge';
-        badge.dir = 'auto';
-        badge.textContent = 'Objet ; ' + subject;
-        card.appendChild(badge);
-      }
-      if (message) {
-        const msg = document.createElement('div');
-        msg.className = 'text';
-        msg.dir = 'auto';
-        msg.innerHTML = DOMPurify.sanitize(marked.parse(message, { breaks: true }));
-        card.appendChild(msg);
-      }
-      if (note) {
-        const n = document.createElement('div');
-        n.className = 'note-text';
-        n.dir = 'auto';
-        n.innerHTML = DOMPurify.sanitize(marked.parse(note, { breaks: true }));
-        card.appendChild(n);
-      }
-      const tools = document.createElement('div');
-      tools.className = 'tools';
-      if (subject) copyTool(tools, 'Copier objet', subject);
-      if (message) copyTool(tools, 'Copier', message);
-      card.appendChild(tools);
-
-      if (message) {
-        const quick = document.createElement('div');
-        quick.className = 'quick-bar';
-        const addQuick = (label, patch) => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'quick-pill';
-          b.textContent = label;
-          b.onclick = () => runQuickRewrite(patch, label, b);
-          quick.appendChild(b);
-        };
-        addQuick('Refaire', { regen: true });
-        addQuick('Amical', { tone: 'amical' });
-        addQuick('Pro', { tone: 'professionnel' });
-        addQuick('Formel', { tone: 'formel' });
-        addQuick('Court', { length: 'court' });
-        card.appendChild(quick);
-      }
-    }
-
-    const loadThreads = () => { try { return JSON.parse(localStorage.getItem('atelier_threads')) || []; } catch { return []; } };
-    const storeThreads = list => {
-      try { localStorage.setItem('atelier_threads', JSON.stringify(list)); }
-      catch { showError('Stockage plein ; supprimez d’anciennes conversations.'); }
-    };
-    const busy = () => $('writeGo').disabled || $('writeSend').disabled;
-
-    function renderThreadTags(opts = [], isZara = false) {
-      const box = $('writeTags');
-      const [tone, length, address, lang, format] = opts;
-      const tags = [];
-      if (format === 'email') tags.push('Email');
-      if (tone) tags.push(tone);
-      if (length) tags.push(length);
-      if (address) tags.push(address);
-      if (lang) tags.push(lang === 'anglais' ? 'EN' : 'FR');
-      if (isZara) tags.push('Zara');
-      box.textContent = tags.join(' · ');
-      box.hidden = tags.length === 0;
-    }
-
-    function setZara(on) {
-      zaraOn = on;
-      renderOpts();
-      updateOptsLabel();
-      if (thread) applyThreadOptsLock(OPTS.map(id => $(id).value), zaraOn);
-    }
-    const detectZara = text => { if (!thread && /zara|زارا/i.test(text)) { setZara(true); } };
-
-    function renderThreads() {
-      $('threads').replaceChildren(...loadThreads().map(t => {
-        const row = document.createElement('div');
-        row.className = 'thread';
-
-        const open = document.createElement('button');
-        open.type = 'button';
-        open.className = 'open';
-
-        const head = document.createElement('div');
-        head.className = 't-head';
-
-        const titleEl = document.createElement('strong');
-        titleEl.dir = 'auto';
-        titleEl.textContent = shortPreview(t.name, 4) || 'گفتگو';
-
-        const dateEl = document.createElement('span');
-        dateEl.className = 't-date';
-        dateEl.textContent = new Date(t.date).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' });
-
-        head.append(titleEl, dateEl);
-
-        let last = '';
-        try { last = parseWritePayload(t.history.at(-1).parts[0].text).message || ''; } catch {}
-        const previewEl = document.createElement('span');
-        previewEl.className = 't-preview';
-        previewEl.dir = 'auto';
-        previewEl.textContent = shortPreview(last, 7) || '—';
-
-        open.append(head, previewEl);
-        open.onclick = () => openThread(t);
-
-        const del = document.createElement('button');
-        del.type = 'button';
-        del.className = 't-del';
-        del.textContent = 'Supprimer';
-        del.onclick = () => {
-          if (busy() || !confirm(`Supprimer la conversation « ${t.name} » ?`)) return;
-          storeThreads(loadThreads().filter(x => x.id !== t.id));
-          renderThreads();
-        };
-
-        row.append(open, del);
-        return row;
-      }));
-    }
-
-    function showChat(open) {
-      $('writeForm').hidden = open;
-      $('writeSeg').hidden = open;
-      $('writeMore').hidden = !open;
-      $('threads').hidden = open;
-      if (open && thread) {
-        $('writeTitle').textContent = thread.name;
-        renderThreadTags(thread.opts || OPTS.map(id => $(id).value), Boolean(thread.zara));
-      }
-    }
-
-    function openThread(t) {
-      if (busy()) return;
-      thread = t;
-      zaraOn = Boolean(t.zara);
-      setOpts(t.opts);
-      $('writeChat').replaceChildren();
-      t.shown.forEach((text, i) => {
-        bubble('writeChat', 'me', text);
-        showWrite(t.history[i * 2 + 1].parts[0].text);
-      });
-      $('replyIn').value = $('writeNext').value = '';
-      resetAutoGrow($('replyIn'));
-      resetAutoGrow($('writeNext'));
-      syncFieldClearButtons();
-      showChat(true);
-    }
-
-    async function sendWrite(text, shown, button) {
-      if (busy()) return false;
-      const lockedOpts = thread?.opts || OPTS.map(id => $(id).value);
-      const lockedZara = thread ? Boolean(thread.zara) : zaraOn;
-      const target = thread || { id: Date.now(), name: ($('person').value.trim() || shown).slice(0, 30), history: [], shown: [], opts: lockedOpts, zara: lockedZara };
-      const system = WRITE_SYSTEM + (lockedZara ? ZARA_SYSTEM + '\n' + (localStorage.getItem('atelier_glossary') || '') : '');
-      const ok = await converse(target.history, 'writeChat', system, text, shown, { temperature: 0.4, responseMimeType: 'application/json' }, showWrite, button);
-      if (ok) {
-        thread = target;
-        $('writeTitle').textContent = thread.name;
-        thread.shown.push(shown);
-        thread.zara = lockedZara;
-        thread.opts = lockedOpts;
-        thread.date = Date.now();
-        setOpts(lockedOpts);
-        zaraOn = lockedZara;
-        updateOptsLabel();
-        renderThreadTags(thread.opts, thread.zara);
-        storeThreads([thread, ...loadThreads().filter(x => x.id !== thread.id)]);
-      }
-      return ok;
-    }
-
-    function resetWrite(keepDraft = false) {
-      if (busy()) return;
-      thread = null;
-      zaraOn = false;
-      setOpts();
-      renderThreadTags([], false);
-      $('writeChat').replaceChildren();
-      ['person', 'received', 'intent', 'replyIn', 'writeNext'].forEach(id => {
-        $(id).value = '';
-        resetAutoGrow($(id));
-      });
-      syncFieldClearButtons();
-      if (!keepDraft) clearWriteDraft();
-      showChat(false);
-      renderThreads();
-      requestAnimationFrame(moveWriteInk);
-    }
-
-    function setWriteMode(next, isInit = false) {
-      if (busy()) return;
-      writeMode = next;
-      document.querySelectorAll('#writeSeg button').forEach(b => b.classList.toggle('on', b.dataset.w === next));
-      $('received').parentElement.hidden = next === 'fix';
-      $('intent').placeholder = next === 'fix' ? 'Collez votre texte à corriger' : 'چه می‌خواهی بگویی؟';
-      $('writeGo').textContent = next === 'fix' ? 'Corriger' : 'Rédiger';
-      resetWrite(isInit);
-      if (isInit) loadWriteDraft();
-    }
-
-    $('writeSeg').onclick = e => { const b = e.target.closest('button'); if (b) setWriteMode(b.dataset.w); };
-    $('writeGo').onclick = async () => {
-      const intent = $('intent').value.trim();
-      if (!intent) return;
-      const received = writeMode === 'draft' && $('received').value.trim() || 'none';
-      detectZara([$('person').value, received, intent].join(' '));
-      const text = `Mode: ${writeMode}\nTone: ${$('tone').value || 'auto'}\nLength: ${$('length').value || 'auto'}\nAddress: ${$('address').value || 'auto'}\nLanguage: ${$('lang').value || 'auto'}\nFormat: ${$('format').value || 'auto'}\nReceived message: ${received}\n${writeMode === 'fix' ? 'His text' : 'Note'}: ${intent}`;
-      if (await sendWrite(text, intent, $('writeGo'))) {
-        clearWriteDraft();
-        resetAutoGrow($('received'));
-        resetAutoGrow($('intent'));
-        syncFieldClearButtons();
-        showChat(true);
-      }
-    };
-    $('writeSend').onclick = async () => {
-      const reply = $('replyIn').value.trim(), note = $('writeNext').value.trim();
-      if (!reply && !note) return;
-      const opts = thread?.opts || OPTS.map(id => $(id).value);
-      const text = reply ? `The other person replied: ${reply}\nWrite my next message. My note: ${note || 'none'}` : note;
-      if (await sendWrite(text + `\n(Options verrouillées: ${OPTS.map((id, i) => id + '=' + (opts[i] || 'auto')).join(', ')})`, [reply && '↩ ' + reply, note].filter(Boolean).join('\n'), $('writeSend'))) {
-        $('replyIn').value = $('writeNext').value = '';
-        resetAutoGrow($('replyIn'));
-        resetAutoGrow($('writeNext'));
-        syncFieldClearButtons();
-      }
-    };
-    $('writeNew').onclick = () => resetWrite(false);
-
-    const OPTS = ['tone', 'length', 'address', 'lang', 'format'];
-    const OPT_ITEMS = {
-      tone: [['', 'Auto'], ['amical', 'Amical'], ['professionnel', 'Pro'], ['formel', 'Formel']],
-      length: [['', 'Auto'], ['court', 'Court'], ['moyen', 'Moyen'], ['long', 'Long']],
-      address: [['', 'Auto'], ['tu', 'Tu'], ['vous', 'Vous']],
-      lang: [['', 'Auto'], ['français', 'Français'], ['anglais', 'English']],
-      format: [['', 'Auto'], ['message', 'Message'], ['email', 'Email']]
-    };
-
-    function updateOptsLabel() {
-      const active = [];
-      if ($('lang').value) active.push($('lang').value === 'anglais' ? 'EN' : 'FR');
-      if ($('format').value === 'email') active.push('Email');
-      if (zaraOn) active.push('Zara');
-      const count = OPTS.filter(id => $(id).value).length + (zaraOn ? 1 : 0);
-      document.querySelectorAll('.opts-btn').forEach(b => {
-        b.textContent = active.length ? `Options · ${active.join(' · ')}` : (count ? `Options (${count})` : 'Options');
-      });
-    }
-
-    function segRow(id, label) {
-      const select = $(id);
-      const row = document.createElement('div');
-      row.className = 'sheet-row-col';
-      const head = document.createElement('span');
-      head.className = 'sheet-label';
-      head.textContent = label;
-      const seg = document.createElement('div');
-      seg.className = 'sheet-seg';
-      OPT_ITEMS[id].forEach(([val, text]) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.textContent = text;
-        btn.classList.toggle('on', select.value === val);
-        btn.onclick = () => {
-          select.value = val;
-          renderOpts();
-          updateOptsLabel();
-          if (thread) applyThreadOptsLock(OPTS.map(k => $(k).value), zaraOn);
-        };
-        seg.appendChild(btn);
-      });
-      row.append(head, seg);
-      return row;
-    }
-
-    function renderOpts() {
-      const box = $('optsBody');
-      const styleGroup = document.createElement('div');
-      styleGroup.className = 'sheet-group';
-      styleGroup.append(segRow('tone', 'Ton'), segRow('length', 'Longueur'), segRow('address', 'Adresse'));
-
-      const outputGroup = document.createElement('div');
-      outputGroup.className = 'sheet-group';
-      outputGroup.append(segRow('lang', 'Langue'), segRow('format', 'Format'));
-
-      const contextGroup = document.createElement('div');
-      contextGroup.className = 'sheet-group';
-      const zRow = document.createElement('div');
-      zRow.className = 'sheet-row';
-      zRow.innerHTML = '<div><div class="sheet-title">Zara</div><div class="sheet-sub">Réserve, stock et vocabulaire métier</div></div>';
-      const sw = document.createElement('button');
-      sw.type = 'button';
-      sw.className = 'switch' + (zaraOn ? ' on' : '');
-      sw.setAttribute('aria-pressed', String(zaraOn));
-      sw.onclick = () => {
-        zaraOn = !zaraOn;
-        renderOpts();
-        updateOptsLabel();
-        if (thread) applyThreadOptsLock(OPTS.map(id => $(id).value), zaraOn);
-      };
-      zRow.appendChild(sw);
-      contextGroup.appendChild(zRow);
-
-      box.replaceChildren(styleGroup, outputGroup, contextGroup);
-    }
-
-    function setOpts(values = []) {
-      OPTS.forEach((id, i) => $(id).value = values[i] || '');
-      updateOptsLabel();
-    }
-
-    $('resetOptsBtn').onclick = () => {
-      zaraOn = false;
-      setOpts();
-      renderOpts();
-      if (thread) applyThreadOptsLock([], false);
-    };
-
-    document.querySelectorAll('.opts-btn').forEach(b => b.onclick = () => { renderOpts(); $('optsModal').hidden = false; });
-    ['optsModal', 'notesModal', 'cardModal'].forEach(id => $(id).onclick = e => {
-      if (e.target === $(id) || e.target.closest('.close')) { $(id).hidden = true; updateOptsLabel(); }
-    });
-
-    document.addEventListener('keydown', e => {
-      if (e.key !== 'Escape') return;
-      const openModal = [...document.querySelectorAll('.modal-backdrop')].find(m => !m.hidden);
-      if (openModal) {
-        openModal.hidden = true;
-        updateOptsLabel();
-        return;
-      }
-      if (!$('moreMenu').hidden) {
-        closeMoreMenu();
-        return;
-      }
-      if (activeSpeechId) stopSpeech();
-    });
-
-    const loadNotes = () => { try { return JSON.parse(localStorage.getItem('atelier_notes')) || []; } catch { return []; } };
-    const storeNotes = list => {
-      try { localStorage.setItem('atelier_notes', JSON.stringify(list)); }
-      catch { showError('Stockage plein.'); }
-    };
-
-    function saveCorrection(output) {
-      const text = (output.split(/^##\s*Corrections.*$/m)[1] || '').trim();
-      if (text && !/Aucune faute/i.test(text)) storeNotes([{ id: Date.now(), type: 'talk', text }, ...loadNotes()]);
-    }
-
-    function renderNotes() {
-      const allNotes = loadNotes();
-      const notes = notesFilter === 'all'
-        ? allNotes
-        : allNotes.filter(n => (n.type || 'talk') === notesFilter);
-      $('notesBody').replaceChildren(...notes.map(note => {
-        const item = document.createElement('div');
-        item.className = 'note';
-        item.dir = 'auto';
-        const rawText = note.text || `${note.front || ''} — ${note.back || ''}`;
-        const html = DOMPurify.sanitize(marked.parse(rawText, { breaks: true }));
-        const content = document.createElement('div');
-        content.innerHTML = html;
-        content.querySelectorAll('a').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; });
-        item.appendChild(content);
-        tool(item, 'پاک کردن', () => { storeNotes(loadNotes().filter(n => n.id !== note.id)); renderNotes(); });
-        item.lastChild.classList.add('link');
-        return item;
-      }));
-      if (!notes.length) $('notesBody').textContent = 'در این بخش یادداشتی نیست.';
-      if (notesFilter === 'all') renderWords();
-      requestAnimationFrame(moveNotesInk);
-    }
-    $('notesFilter').addEventListener('click', e => {
-      const btn = e.target.closest('button[data-nf]');
-      if (!btn) return;
-      notesFilter = btn.dataset.nf;
-      $('notesFilter').querySelectorAll('button').forEach(b => b.classList.toggle('on', b === btn));
-      renderNotes();
-    });
-    $('notesBtn').onclick = () => { renderNotes(); $('notesModal').hidden = false; requestAnimationFrame(moveNotesInk); };
-
-    $('backupBtn').onclick = async () => {
-      const exportedAt = new Date().toISOString();
-      const data = { threads: loadThreads(), notes: loadNotes(), words: read('atelier_words'), glossary: localStorage.getItem('atelier_glossary') || '', exportedAt };
-      const file = new File([JSON.stringify(data, null, 2)], 'atelier-sauvegarde.json', { type: 'application/json' });
-      localStorage.setItem('atelier_last_backup', exportedAt);
-      $('atelierBackupMeta').textContent = 'Dernière sauvegarde : ' + new Date(exportedAt).toLocaleString('fr-FR');
-      if (navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); } catch {} return; }
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(file);
-      link.download = file.name;
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(link.href), 4000);
-    };
-    $('restoreBtn').onclick = () => $('restoreFile').click();
-    $('restoreFile').onchange = async () => {
-      const file = $('restoreFile').files[0];
-      if (!file) return;
-      try {
-        const raw = JSON.parse(await file.text());
-        const data = raw?.data && !Array.isArray(raw.threads) ? raw.data : raw;
-        if (!Array.isArray(data?.threads) || !Array.isArray(data?.notes)) throw new Error();
-        const merge = (now, old) => [...now, ...old.filter(o => !now.some(n => n.id === o.id))].sort((a, b) => (b.date || b.id) - (a.date || a.id));
-        storeThreads(merge(loadThreads(), data.threads));
-        storeNotes(merge(loadNotes(), data.notes));
-        write('atelier_words', merge(read('atelier_words'), data.words || []));
-        if (!$('glossary').value && data.glossary) $('glossary').value = data.glossary;
-        localStorage.setItem('atelier_glossary', $('glossary').value);
-        renderThreads();
-        alert('Données restaurées.');
-      } catch { alert('Fichier de sauvegarde invalide.'); }
-      $('restoreFile').value = '';
-    };
-
-    const read = key => { try { return JSON.parse(localStorage.getItem(key)) || []; } catch { return []; } };
-    const write = (key, list) => {
-      try { localStorage.setItem(key, JSON.stringify(list)); }
-      catch { showError('Stockage plein.'); }
-    };
-    let current = null;
-
-    function show(output, query, resultMode) {
-      const bucket = tabBucket(resultMode);
-      const isKept = read('atelier_words').some(w => w.q === query);
-      const fullHidden = isFaTab(resultMode) || output.includes('## Nature');
-      tabStates[bucket] = { draft: query, query, output, mode: resultMode, fullHidden, kept: isKept };
-
-      if (tabBucket(mode) !== bucket) return;
-
-      current = { q: query, mode: resultMode, out: output };
-      render(output, query, resultMode);
-      result.hidden = false;
-      $('loadingBox').hidden = true;
-      setLoadingText('');
-      $('fullBtn').hidden = fullHidden;
-      $('keepBtn').textContent = isKept ? (bucket === 'fa_syn' ? 'نگه‌داشته‌شده' : 'Gardé') : (bucket === 'fa_syn' ? 'نگه‌داشتن' : 'Garder');
-      $('focusBtn').hidden = false;
-    }
-
-    function renderHistory() {
-      const bucket = tabBucket(mode);
-      const isFa = bucket === 'fa_syn';
-      const entries = read('atelier_history').filter(h => tabBucket(h.mode || 'fr') === bucket);
-
-      const actionBtn = (label, action, danger = false) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'history-action-btn' + (danger ? ' danger' : '');
-        b.textContent = label;
-        b.onclick = action;
-        return b;
-      };
-
-      const barItems = [];
-      if (entries.length) {
-        barItems.push(actionBtn(isFa ? 'پاک کردن' : 'Effacer', () => {
-          write('atelier_history', read('atelier_history').filter(h => tabBucket(h.mode || 'fr') !== bucket));
-          renderHistory();
-        }, true));
-      }
-      barItems.push(actionBtn(isFa ? 'دفترچه ←' : 'Carnet →', () => { renderNotes(); $('notesModal').hidden = false; requestAnimationFrame(moveNotesInk); }));
-      $('historyBar').replaceChildren(...barItems);
-
-      const chip = (label, action) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'nav-pill';
-        b.dir = 'auto';
-        b.textContent = label;
-        b.onclick = action;
-        return b;
-      };
-      const chips = entries.map(h => chip(h.q.slice(0, 24), () => {
-        if ($('submitBtn').disabled) return;
-        const targetMode = MODES[h.mode] ? h.mode : 'fr';
-        tabStates[tabBucket(targetMode)].draft = h.q;
-        setMode(targetMode);
-        show(h.out, h.q, targetMode);
-      }));
-      $('history').replaceChildren(...chips);
-      $('history').hidden = chips.length === 0;
-    }
-
-    function remember(entry) {
-      write('atelier_history', [entry, ...read('atelier_history').filter(h => h.q !== entry.q || tabBucket(h.mode || 'fr') !== tabBucket(entry.mode))].slice(0, 16));
-      renderHistory();
-    }
-
-    $('keepBtn').onclick = () => {
-      if (!current) return;
-      write('atelier_words', [{ id: Date.now(), ...current }, ...read('atelier_words').filter(w => w.q !== current.q)]);
-      tabStates[tabBucket(current.mode)].kept = true;
-      $('keepBtn').textContent = tabBucket(current.mode) === 'fa_syn' ? 'نگه‌داشته‌شده' : 'Gardé';
-      closeMoreMenu();
-    };
-
-    $('fullBtn').onclick = async () => {
-      if (!getActiveKey() || !current || $('submitBtn').disabled) return;
-      const { q, mode: m } = current;
-      closeMoreMenu();
-      $('submitBtn').disabled = $('fullBtn').disabled = true;
-      setLoadingText('Analyse en cours…');
-      $('loadingBox').hidden = false;
-      try {
-        const output = await callWithRetry(PROMPTS.fr_mode2, q);
-        show(output, q, m);
-        remember({ q, mode: m, out: output });
-      } catch (error) { showError(error.message); }
-      finally { setLoadingText(''); $('loadingBox').hidden = true; $('submitBtn').disabled = $('fullBtn').disabled = false; }
-    };
-
-    let deck = [], card = 0;
-    function buildDeck() {
-      const words = read('atelier_words').map(w => ({ front: w.q, back: w.out.split(/^## Conjugaison/m)[0] }));
-      const faults = loadNotes().flatMap(n => (n.text || n.back || '').split('\n').filter(l => l.includes('→')).map(line => (
-        { front: line.split('→')[0].replace(/^[\s\-*\d.]+/, ''), back: line.replace(/^\s*[-*]\s*/, '') })));
-      return [...words, ...faults].map(c => [Math.random(), c]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
-    }
-    function showCard() {
-      const c = deck[card];
-      $('cardFront').textContent = c ? c.front : 'Rien à réviser pour l’instant.';
-      $('cardBack').innerHTML = c ? DOMPurify.sanitize(marked.parse(c.back)) : '';
-      $('cardBack').hidden = true;
-    }
-    $('reviewBtn').onclick = () => { deck = buildDeck(); card = 0; showCard(); $('notesModal').hidden = true; $('cardModal').hidden = false; };
-    $('flipBtn').onclick = () => { $('cardBack').hidden = false; };
-    $('nextBtn').onclick = () => { if (deck.length) card = (card + 1) % deck.length; showCard(); };
-
-    function renderWords() {
-      read('atelier_words').forEach(w => {
-        const item = document.createElement('div');
-        item.className = 'note';
-        item.dir = 'auto';
-        item.textContent = w.q + ' ';
-        tool(item, 'پاک کردن', () => { write('atelier_words', read('atelier_words').filter(x => x.id !== w.id)); renderNotes(); });
-        item.lastChild.classList.add('link');
-        $('notesBody').prepend(item);
-      });
-    }
-    renderHistory();
-
-    function showTalk(output) {
-      saveCorrection(output);
-      const card = bubble('talkChat', 'bot', '');
-      card.innerHTML = DOMPurify.sanitize(marked.parse(output, { breaks: true }));
-      card.querySelectorAll('p, li, h2').forEach(el => el.dir = 'auto');
-      const reply = card.cloneNode(true);
-      const head = reply.querySelector('h2');
-      if (head) { while (head.nextSibling) head.nextSibling.remove(); head.remove(); }
-      const spoken = reply.textContent.trim();
-      const tools = document.createElement('div');
-      tools.className = 'tools';
-      tool(tools, 'Audio', () => speak(spoken));
-      card.appendChild(tools);
-    }
-
-    async function sendTalk() {
-      const text = $('talkInput').value.trim();
-      if (!text) return;
-      const tagged = voiceUsed ? '[vocal] ' + text : text;
-      if (await converse(talkHistory, 'talkChat', TALK_SYSTEM, tagged, text, {}, showTalk, $('talkSend'))) {
-        $('talkInput').value = '';
-        resetAutoGrow($('talkInput'));
-        voiceUsed = false;
-      }
-    }
-    $('talkSend').onclick = sendTalk;
-    $('talkNew').onclick = () => {
-      talkHistory.length = 0;
-      $('talkChat').replaceChildren();
-      $('talkInput').value = '';
-      resetAutoGrow($('talkInput'));
-      voiceUsed = false;
-    };
-
-    async function toWavBlob(blob) {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const audio = await ctx.decodeAudioData(await blob.arrayBuffer());
-      ctx.close();
-      const rate = 12000;
-      const offline = new OfflineAudioContext(1, Math.ceil(audio.duration * rate), rate);
-      const source = offline.createBufferSource();
-      source.buffer = audio;
-      source.connect(offline.destination);
-      source.start();
-      const pcm = (await offline.startRendering()).getChannelData(0);
-      if (!pcm.some(v => Math.abs(v) > 0.02)) throw new Error('Aucun son détecté. Parlez plus près du micro.');
-      const view = new DataView(new ArrayBuffer(44 + pcm.length * 2));
-      const str = (o, t) => [...t].forEach((c, i) => view.setUint8(o + i, c.charCodeAt(0)));
-      str(0, 'RIFF'); view.setUint32(4, 36 + pcm.length * 2, true); str(8, 'WAVEfmt ');
-      view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
-      view.setUint32(24, rate, true); view.setUint32(28, rate * 2, true);
-      view.setUint16(32, 2, true); view.setUint16(34, 16, true); str(36, 'data'); view.setUint32(40, pcm.length * 2, true);
-      pcm.forEach((v, i) => view.setInt16(44 + i * 2, Math.max(-1, Math.min(1, v)) * 0x7fff, true));
-      return new Blob([view], { type: 'audio/wav' });
-    }
-
-    function blobToBase64(blob) {
-      return new Promise(resolve => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result.split(',')[1]);
-        reader.readAsDataURL(blob);
-      });
-    }
-
-    async function transcribeGroq(key, wavBlob, french) {
-      const form = new FormData();
-      form.append('file', wavBlob, 'audio.wav');
-      form.append('model', 'whisper-large-v3');
-      form.append('language', french ? 'fr' : 'fa');
-      form.append('prompt', french
-        ? 'Français parlé par un persanophone. Transcrire mot pour mot.'
-        : 'فارسی؛ واژه‌های Zara، réserve plié، suspendu، SINT را لاتین بنویس.');
-      const res = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
-        method: 'POST',
-        headers: { 'Authorization': `Bearer ${key}` },
-        body: form
-      });
-      const data = await res.json();
-      if (!res.ok) throw Object.assign(new Error(data.error?.message || 'Erreur transcription'), { status: res.status });
-      return (data.text || '').trim();
-    }
-
-    function setRecButton(button, sec) {
-      button.classList.add('rec');
-      button.innerHTML = `<span class="rec-dot"></span><span>${sec}s</span>`;
-    }
-
-    async function toggleMic(button) {
-      if (recorder) { recorder.stop(); return; }
-      if (!keyOrSettings()) return;
-      const target = button.dataset.mic;
-      const label = button.innerHTML;
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        const chunks = [];
-        const rec = recorder = new MediaRecorder(stream);
-        const started = Date.now();
-        recTimer = setInterval(() => setRecButton(button, Math.floor((Date.now() - started) / 1000)), 500);
-        const limit = setTimeout(() => rec.state === 'recording' && rec.stop(), 180000);
-        rec.ondataavailable = e => chunks.push(e.data);
-        rec.onstop = async () => {
-          clearTimeout(limit);
-          clearInterval(recTimer);
-          recTimer = null;
-          recorder = null;
-          stream.getTracks().forEach(t => t.stop());
-          button.classList.remove('rec');
-          button.textContent = '…';
-          button.disabled = true;
-          try {
-            const wavBlob = await toWavBlob(new Blob(chunks, { type: rec.mimeType }));
-            const french = target === 'talkInput' || (target === 'intent' && writeMode === 'fix');
-            let text = '';
-            const transcribe = async provider => {
-              if (provider === 'groq') {
-                const gk = getKey('groq');
-                if (!gk) throw new Error('Clé Groq manquante.');
-                text = await transcribeGroq(gk, wavBlob, french);
-              } else {
-                const gemKey = getGeminiKey();
-                if (!gemKey) throw new Error('Clé Gemini manquante.');
-                const data = await blobToBase64(wavBlob);
-                const prompt = french
-                  ? 'The audio is in FRENCH, spoken by a native Persian speaker with a Persian accent. It is never English or Spanish. Transcribe it verbatim in French. Keep grammar mistakes and wrong words as said; do not correct or translate.'
-                  : 'The audio is in PERSIAN (Farsi). It is never Arabic, English or Spanish. Transcribe it verbatim in Persian script; French or English words and names inside it stay in Latin script (work terms may include Zara, réserve plié, suspendu, SINT, portant, cintrage, déhousser, balayage, RSR). Do not translate.';
-                const contents = [{ role: 'user', parts: [{ inline_data: { mime_type: 'audio/wav', data } }, { text: french ? 'Transcris en français.' : 'این صدا فارسی است. عین گفته‌ها را بنویس.' }] }];
-                const sys = prompt + ' Output only the transcript. If there is no clear speech, output nothing.';
-                try { text = await callGemini(gemKey, sys, contents, { temperature: 0 }, TRANSCRIBE_MODEL, 12000); }
-                catch { text = await callGemini(gemKey, sys, contents, { temperature: 0 }, MODEL, 12000); }
-              }
-            };
-            if (getProvider() === 'auto') await autoRun(transcribe);
-            else await transcribe(getProvider());
-            const field = $(target);
-            field.value = (field.value + ' ' + text).trim();
-            autoGrow(field);
-            syncFieldClearButtons();
-            if (target === 'intent') saveWriteDraft();
-            if (target === 'talkInput') { voiceUsed = true; sendTalk(); }
-          } catch (error) {
-            showError(error.message);
-          } finally {
-            button.innerHTML = label;
-            button.disabled = false;
-          }
-        };
-        rec.start();
-        setRecButton(button, 0);
-      } catch {
-        clearInterval(recTimer);
-        recTimer = null;
-        recorder = null;
-        showError('Micro indisponible. Autorisez l’accès au micro.');
-      }
-    }
-    document.querySelectorAll('[data-mic]').forEach(b => b.onclick = () => toggleMic(b));
-
-    $('nav').onclick = e => {
-      const b = e.target.closest('button');
-      if (!b) return;
-      if (recorder) recorder.stop();
-      stopSpeech();
-      setFocusMode(false);
-      closeMoreMenu();
-      document.querySelectorAll('#nav button').forEach(x => x.classList.toggle('on', x === b));
-      ['dict', 'write', 'talk'].forEach(v => $('view-' + v).hidden = v !== b.dataset.view);
-      $('errorBox').hidden = true;
-      window.scrollTo(0, 0);
-      requestAnimationFrame(() => { moveDictInk(); moveWriteInk(); });
-    };
-    setWriteMode('draft', true);
-
-    syncKeyDots();
-    updateClearVisibility();
-    setMode(mode);
-  </script>
+async function sendThreadMessage(rewriteOnly = false){
+  const t = currentThread();
+  const raw = $('msgInput').value.trim();
+  if(!raw) return;
+  const prompt = rewriteOnly
+    ? `Reformule ce texte de façon naturelle et concise en français :\n${raw}`
+    : `${t.messages.map(m => `${m.role === 'user' ? 'Ramin' : 'Assistant'}: ${m.text}`).join('\n')}\nRamin: ${raw}`;
+  t.messages.push({ role: 'user', text: raw });
+  $('msgInput').value = '';
+  saveThreads();
+  renderThreads();
+  renderMsgs();
+  try{
+    const reply = await callGemini(prompt, ZARA_SYSTEM);
+    t.messages.push({ role: 'assistant', text: reply });
+    saveThreads();
+    renderThreads();
+    renderMsgs();
+  }catch(err){
+    t.messages.push({ role: 'assistant', text: 'Erreur : ' + err.message });
+    saveThreads();
+    renderMsgs();
+  }
+}
+
+$('mainSeg').onclick = e => { const b = e.target.closest('button[data-tab]'); if(b) setTab(b.dataset.tab); };
+$('faSearchBtn').onclick = searchGanjoor;
+$('poemRandBtn').onclick = randomPoem;
+$('poemSearchBtn').onclick = searchGanjoor;
+$('faClearBtn').onclick = () => { $('queryInput').value = ''; $('faResult').innerHTML = ''; $('faStatus').textContent = ''; };
+$('queryInput').onkeydown = e => { if(e.key === 'Enter') searchGanjoor(); };
+
+$('frSearchBtn').onclick = () => runFrenchDict('dict');
+$('frConjBtn').onclick = () => runFrenchDict('conj');
+$('frClearBtn').onclick = () => { $('frInput').value = ''; $('frResult').innerHTML = ''; $('frStatus').textContent = ''; };
+$('frInput').onkeydown = e => { if(e.key === 'Enter') runFrenchDict('dict'); };
+
+$('newThreadBtn').onclick = () => {
+  const title = $('threadTitleInput').value.trim() || ('Fil ' + (threads.length + 1));
+  const nt = { id: 't-' + Date.now(), title, messages: [] };
+  threads.unshift(nt);
+  activeThreadId = nt.id;
+  saveThreads();
+  renderThreads();
+  renderMsgs();
+};
+$('threadTitleInput').onchange = () => {
+  const t = currentThread();
+  t.title = $('threadTitleInput').value.trim() || 'Sans titre';
+  saveThreads();
+  renderThreads();
+  renderMsgs();
+};
+$('delThreadBtn').onclick = () => {
+  if(threads.length <= 1){ currentThread().messages = []; saveThreads(); renderThreads(); renderMsgs(); return; }
+  threads = threads.filter(t => t.id !== activeThreadId);
+  activeThreadId = threads[0].id;
+  saveThreads();
+  renderThreads();
+  renderMsgs();
+};
+$('clearMsgsBtn').onclick = () => { currentThread().messages = []; saveThreads(); renderThreads(); renderMsgs(); };
+$('sendMsgBtn').onclick = () => sendThreadMessage(false);
+$('quickRewriteBtn').onclick = () => sendThreadMessage(true);
+
+$('gearBtn').onclick = () => {
+  $('geminiKeyInput').value = localStorage.getItem(STORE_KEYS.gemini) || '';
+  $('groqKeyInput').value = localStorage.getItem(STORE_KEYS.groq) || '';
+  $('openrouterKeyInput').value = localStorage.getItem(STORE_KEYS.openrouter) || '';
+  $('settingsModal').hidden = false;
+};
+$('closeSettingsBtn').onclick = () => { $('settingsModal').hidden = true; };
+$('settingsModal').onclick = e => { if(e.target === $('settingsModal')) $('settingsModal').hidden = true; };
+$('saveSettingsBtn').onclick = () => {
+  const g = $('geminiKeyInput').value.trim();
+  const q = $('groqKeyInput').value.trim();
+  const o = $('openrouterKeyInput').value.trim();
+  if(g) localStorage.setItem(STORE_KEYS.gemini, g); else localStorage.removeItem(STORE_KEYS.gemini);
+  if(q) localStorage.setItem(STORE_KEYS.groq, q); else localStorage.removeItem(STORE_KEYS.groq);
+  if(o) localStorage.setItem(STORE_KEYS.openrouter, o); else localStorage.removeItem(STORE_KEYS.openrouter);
+  syncApiDot();
+  $('settingsModal').hidden = true;
+};
+$('clearKeysBtn').onclick = () => {
+  Object.values([STORE_KEYS.gemini, STORE_KEYS.groq, STORE_KEYS.openrouter]).forEach(k => localStorage.removeItem(k));
+  $('geminiKeyInput').value = $('groqKeyInput').value = $('openrouterKeyInput').value = '';
+  syncApiDot();
+};
+
+window.addEventListener('resize', moveInk);
+loadThreads();
+renderThreads();
+renderMsgs();
+syncApiDot();
+requestAnimationFrame(moveInk);
+</script>
 </body>
 </html>
