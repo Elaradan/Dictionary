@@ -13,62 +13,69 @@
   <meta name="theme-color" content="#D5CFC4" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1A1A1A" media="(prefers-color-scheme: dark)">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <script src="https://cdn.jsdelivr.net/npm/marked@18.4.1/lib/marked.umd.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js"></script>
-
-  <style>
-    :root {
-      --bg: #D5CFC4;
-      --surface: #C8C1B4;
-      --surface-hover: #BBB3A4;
-      --surface-elevated: #E0DBD1;
-      --text: #1A1A1A;
-      --text-soft: #4B4741;
-      --border: rgba(26, 26, 26, 0.15);
-      --line: rgba(26, 26, 26, 0.09);
-      --muted: #A45E2D;
-      --amber: #B68442;
-      --slate: #45694B;
-      --muted-soft: rgba(69, 105, 75, 0.14);
-      --terra-soft: rgba(164, 94, 45, 0.14);
-      --shadow: rgba(26, 26, 26, 0.07);
-      --backdrop: rgba(26, 26, 26, 0.46);
-      --glass: rgba(213, 207, 196, 0.92);
-      --error-bg: #E4C9B8;
-      --error-border: #A45E2D;
-      --error-text: #6E381A;
-      --shimmer: #DFD9CE;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    }
+/* ... existing CSS tokens and layout rules ... */
+button:focus-visible{outline:1.5px solid var(--amber);outline-offset:2px}
+.seg .ink{
+  background:var(--muted);
+}
+.fa-mode #queryInput,
+#queryInput.fa-clean{
+  border-bottom:1px solid var(--line);
+  box-shadow:none;
+}
+.fa-mode #queryInput:focus,
+#queryInput.fa-clean:focus{
+  border-bottom-color:var(--border);
+  outline:none;
+}
+.btn-search,
+.btn-ganjoor,
+.btn-primary-action,
+.api-dot.ready{
+  background:var(--slate);
+  color:var(--bg);
+}
+.btn-delete,
+.btn-clear,
+.err-accent{
+  color:var(--muted);
+  border-color:var(--muted);
+}
+.rec-dot,
+.loading-hint{
+  color:var(--amber);
+}
 
     @media (prefers-color-scheme: dark) {
       :root {
         --bg: #1A1A1A;
         --surface: #242424;
         --surface-hover: #303030;
-        --surface-elevated: #2C2C2C;
-        --text: #D5CFC4;
-        --text-soft: #A8A297;
-        --border: rgba(213, 207, 196, 0.13);
-        --line: rgba(213, 207, 196, 0.07);
-        --muted: #C87D4B;
-        --amber: #D4A15A;
-        --slate: #6E9674;
-        --muted-soft: rgba(110, 150, 116, 0.18);
-        --terra-soft: rgba(200, 125, 75, 0.18);
-        --shadow: rgba(0, 0, 0, 0.42);
-        --backdrop: rgba(0, 0, 0, 0.7);
-        --glass: rgba(26, 26, 26, 0.92);
-        --error-bg: #3D261A;
-        --error-border: #C87D4B;
-        --error-text: #E9B996;
-        --shimmer: #333333;
-      }
-    }
+function renderThreads(){
+  const box=document.getElementById("threads");
+  if(!box)return;
+  box.innerHTML="";
+  threads.forEach(th=>{
+    const item=document.createElement("div");
+    item.className="thread-item";
+    const title=document.createElement("div");
+    title.className="thread-title";
+    title.textContent=th.title||th.recipient||"Sans titre";
+    const preview=document.createElement("div");
+    preview.className="thread-preview";
+    const lastMsg=(th.messages||[]).slice(-1)[0];
+    preview.textContent=lastMsg?lastMsg.text:"";
+    item.append(title,preview);
+    item.onclick=()=>openThread(th.id);
+    box.appendChild(item);
+  });
+}
+function syncDictionaryModeUI(){
+  const isFa=currentMode==="fa_syn";
+  document.body.classList.toggle("fa-mode",isFa);
+  const q=document.getElementById("queryInput");
+  if(q)q.classList.toggle("fa-clean",isFa);
+}
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
